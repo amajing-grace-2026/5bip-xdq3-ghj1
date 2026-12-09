@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1220">
+<title>Amajing Portal</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#111a2e; --card:#141f37; --card2:#1a2745; --line:#24345a;
+    --text:#eef3ff; --muted:#9aa8c7; --accent:#5aa9ff; --accent2:#7c5cff; --game:#ff8a3d;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#1d2c57 0%,transparent 60%),
+               radial-gradient(900px 500px at -10% 10%,#23164d 0%,transparent 55%),var(--bg);
+    background-attachment:fixed;
+    color:var(--text); min-height:100vh;
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:22px 18px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  header img{height:26px;display:block}
+  .install{
+    border:1px solid var(--line);background:var(--card);color:var(--text);
+    border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;display:none
+  }
+  .install.on{display:inline-flex;align-items:center;gap:6px}
+  .hero{margin:26px 0 18px}
+  .hero h1{font-size:clamp(26px,5vw,36px);margin:0 0 6px;letter-spacing:-.5px}
+  .hero h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:0;color:var(--muted)}
+  .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+  .search{
+    flex:1 1 240px;display:flex;align-items:center;gap:8px;background:var(--bg2);
+    border:1px solid var(--line);border-radius:14px;padding:0 12px
+  }
+  .search input{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit;padding:12px 0}
+  .tabs{display:flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:4px}
+  .tabs button{
+    border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px 14px;border-radius:10px;cursor:pointer
+  }
+  .tabs button.on{background:var(--card2);color:var(--text)}
+  h2{font-size:15px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+  h2 small{font-size:12px;letter-spacing:0;text-transform:none;opacity:.8}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .card{
+    position:relative;display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;
+    background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);
+    border-radius:var(--r);padding:14px;transition:transform .15s,border-color .15s,box-shadow .15s
+  }
+  a.card:hover,a.card:focus-visible{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 10px 30px -12px #000a;outline:0}
+  .card.game a.card:hover{border-color:var(--game)}
+  .ic{
+    width:58px;height:58px;flex:none;border-radius:15px;overflow:hidden;display:grid;place-items:center;
+    font-size:34px;background:var(--card2)
+  }
+  .ic img{width:100%;height:100%;object-fit:cover;display:block}
+  .tx{min-width:0}
+  .tx b{display:block;font-size:16px;margin-bottom:3px}
+  .tx span{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+  .tag{
+    position:absolute;top:10px;right:10px;font-size:11px;padding:3px 8px;border-radius:999px;
+    background:#ff8a3d22;color:#ffb27a;border:1px solid #ff8a3d55
+  }
+  .card.soon{opacity:.55;cursor:default}
+  .recent{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .recent::-webkit-scrollbar{display:none}
+  .chip{
+    flex:none;display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);
+    background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 5px;font-size:14px
+  }
+  .chip .ic{width:30px;height:30px;border-radius:50%;font-size:16px}
+  .empty{color:var(--muted);padding:20px 0;text-align:center;display:none}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;
+    display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--text)}
+  footer img{height:16px;vertical-align:-3px}
+  .sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+  .sheet.on{display:flex}
+  .sheet>div{background:var(--bg2);border:1px solid var(--line);border-radius:20px 20px 0 0;max-width:520px;width:100%;padding:20px 20px 28px}
+  .sheet h3{margin:0 0 10px}
+  .sheet ol{margin:0 0 16px;padding-left:20px;color:var(--muted);line-height:1.6}
+  .sheet button{width:100%;border:0;border-radius:12px;padding:12px;font:inherit;background:var(--accent);color:#04122b;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="brand/logo-kecil-gelap.svg" alt="Amajing Labs">
+    <button class="install" id="btnInstall" type="button">⬇️ Instal</button>
+  </header>
+
+  <section class="hero">
+    <h1>Amajing <span>Portal</span></h1>
+    <p>Semua aplikasi &amp; game Amajing Labs dalam satu tempat.</p>
+  </section>
+
+  <div class="tools">
+    <label class="search">🔍<input id="q" type="search" placeholder="Cari aplikasi atau game…" autocomplete="off"></label>
+    <div class="tabs" role="tablist">
+      <button class="on" data-f="semua" type="button">Semua</button>
+      <button data-f="app" type="button">Aplikasi</button>
+      <button data-f="game" type="button">Game</button>
+    </div>
+  </div>
+
+  <div id="recentBox" hidden>
+    <h2>🕘 Terakhir dibuka</h2>
+    <div class="recent" id="recent"></div>
+  </div>
+
+  <div id="secApp">
+    <h2>🧰 Aplikasi <small id="nApp"></small></h2>
+    <div class="grid" id="gApp"></div>
+  </div>
+  <div id="secGame">
+    <h2>🎮 Game <small id="nGame"></small></h2>
+    <div class="grid" id="gGame"></div>
+  </div>
+  <p class="empty" id="empty">Tidak ada yang cocok.</p>
+
+  <footer>
+    <span>Dibuat oleh <img src="brand/logo-kecil-gelap.svg" alt="Amajing Labs"></span>
+    <a href="https://forms.gle/fZAtNMCwKqhQhgpKA" target="_blank" rel="noopener">💬 Kirim masukan</a>
+    <a href="https://saweria.co/amajinglabs" target="_blank" rel="noopener">☕ Traktir kopi</a>
+  </footer>
+</div>
+
+<div class="sheet" id="sheet">
+  <div>
+    <h3>Instal Amajing Portal</h3>
+    <ol id="howto"></ol>
+    <button type="button" id="sheetOk">Mengerti</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ===== Daftar aplikasi — tambah / ubah di sini =====
+  // jenis: 'app' atau 'game'. url kosong = tampil "Segera hadir".
+  var BASE = 'https://amajing-grace-2026.github.io/';
+  var APPS = [
+    {id:'player',    jenis:'app',  nama:'Amajing Player',    desk:'Putar MP3/MP4, YouTube, Drive & radio. Bisa bikin playlist.', ikon:'ikon/player.png',        url:BASE+'lr3i-8m3d-lqir/', kata:'mp3 mp4 musik lagu video radio playlist'},
+    {id:'converter', jenis:'app',  nama:'Amajing Converter', desk:'PDF ↔ Word, gabung/pecah PDF, gambar, video, MP3 & kalkulator.', ikon:'ikon/converter.png', url:BASE+'r5w8-pk3d-n7cz/', kata:'pdf word jpg png heic gif kompres'},
+    {id:'timestamp', jenis:'app',  nama:'Amajing Timestamp', desk:'Kamera selfie dengan cap jam, tanggal & lokasi untuk absen/visit.', ikon:'ikon/timestamp.png', url:BASE+'p6v3-wq8n-t2kx/', kata:'kamera foto absen gps lokasi visit'},
+    {id:'cuaca',     jenis:'app',  nama:'Amajing Cuaca',     desk:'Prakiraan cuaca 8 hari, hujan per 15 menit & kualitas udara.', ikon:'ikon/cuaca.png',       url:BASE+'m4t7-cw2x-h9qd/', kata:'weather hujan udara ispu'},
+    {id:'notulen',   jenis:'app',  nama:'Amajing Notulen',   desk:'Rekam rapat, transkrip, terjemahan & ringkasan ke Word.', ikon:'ikon/notulen.png',         url:BASE+'hogh-eba8-xowp/', kata:'rapat meeting rekam transkrip gemini'},
+    {id:'video',     jenis:'app',  nama:'Amajing Video',     desk:'Potong, percepat, gabung & ubah format video di browser.', ikon:'ikon/video.svg',          url:BASE+'zhn5-b6jb-3gsp/', kata:'trim cut merge convert'},
+    {id:'vault',     jenis:'app',  nama:'Amajing Vault',     desk:'Kunci file dengan kata sandi (enkripsi .amj).', ikon:'ikon/vault.png',                      url:BASE+'cms7-d4fj-0vft/', kata:'password enkripsi rahasia aman'},
+    {id:'cerita',    jenis:'app',  nama:'Studio Cerita',     desk:'Dari ide jadi prompt video, komik & halaman cerita.', ikon:'ikon/studio-cerita.png',       url:BASE+'eqnl-dj8s-saqg/', kata:'komik prompt flow vids cerita'},
+    {id:'sheet',     jenis:'app',  nama:'Amajing Sheet',     desk:'Spreadsheet seperti Excel: rumus, grafik, filter, buka & simpan .xlsx.', ikon:'ikon/sheet.png',                      url:BASE+'k9rv-x8jl-e3qg/', kata:'excel xlsx csv tabel rumus spreadsheet grafik chart'},
+    {id:'neonrush',  jenis:'game', nama:'Neon Rush',         desk:'Balap mobil 3D di jalanan kota Malang malam hari.', emoji:'🏎️', warna:'#2a1050',          url:BASE+'Gamebalap/', kata:'balap mobil racing 3d'},
+    {id:'ngebut',    jenis:'game', nama:'Ngebut Malang',     desk:'Balap motor sudut pandang pengendara di jalan asli Malang.', emoji:'🏍️', warna:'#3a1b0b', url:'', kata:'balap motor fpv'},
+    {id:'warungkopi',jenis:'game', nama:'Warung Kopi Naik Kelas', desk:'Bangun usaha dari gerobak kopi sampai jadi kafe dalam 30 hari.', ikon:'ikon/warung-kopi.png', url:BASE+'ul8v-ddod-vdh3/', kata:'kopi kafe usaha simulasi bisnis'}
+  ];
+
+  var KEY = 'amajing_portal_recent';
+  var $ = function(id){ return document.getElementById(id); };
+  var filter = 'semua', query = '';
+
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function icon(a){
+    return a.ikon ? '<div class="ic"><img src="'+a.ikon+'" alt="" loading="lazy"></div>'
+                  : '<div class="ic" style="background:'+(a.warna||'#1a2745')+'">'+a.emoji+'</div>';
+  }
+  function card(a){
+    var inner = icon(a)+'<div class="tx"><b>'+esc(a.nama)+'</b><span>'+esc(a.desk)+'</span></div>';
+    if(!a.url) return '<div class="card soon">'+inner+'<span class="tag">Segera hadir</span></div>';
+    return '<a class="card" href="'+a.url+'" target="_blank" rel="noopener" data-id="'+a.id+'">'+inner+'</a>';
+  }
+  function match(a){
+    if(filter!=='semua' && a.jenis!==filter) return false;
+    if(!query) return true;
+    return (a.nama+' '+a.desk+' '+(a.kata||'')).toLowerCase().indexOf(query)>-1;
+  }
+  function getRecent(){ try{ return JSON.parse(localStorage.getItem(KEY))||[]; }catch(e){ return []; } }
+
+  function render(){
+    var apps = APPS.filter(function(a){return a.jenis==='app'&&match(a);});
+    var games = APPS.filter(function(a){return a.jenis==='game'&&match(a);});
+    $('gApp').innerHTML = apps.map(card).join('');
+    $('gGame').innerHTML = games.map(card).join('');
+    $('secApp').hidden = !apps.length; $('secGame').hidden = !games.length;
+    $('nApp').textContent = apps.length+' aplikasi'; $('nGame').textContent = games.length+' game';
+    $('empty').style.display = (apps.length||games.length) ? 'none' : 'block';
+
+    var rec = getRecent().map(function(id){ return APPS.filter(function(a){return a.id===id&&a.url;})[0]; }).filter(Boolean);
+    $('recentBox').hidden = !rec.length || !!query;
+    $('recent').innerHTML = rec.map(function(a){
+      return '<a class="chip" href="'+a.url+'" target="_blank" rel="noopener" data-id="'+a.id+'">'+icon(a)+esc(a.nama)+'</a>';
+    }).join('');
+  }
+
+  document.addEventListener('click', function(e){
+    var el = e.target.closest && e.target.closest('[data-id]');
+    if(!el) return;
+    var id = el.getAttribute('data-id');
+    var rec = getRecent().filter(function(x){return x!==id;}); rec.unshift(id);
+    try{ localStorage.setItem(KEY, JSON.stringify(rec.slice(0,5))); }catch(err){}
+    setTimeout(render, 300);
+  });
+  $('q').addEventListener('input', function(){ query = this.value.trim().toLowerCase(); render(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.tabs button'), function(b){
+    b.addEventListener('click', function(){
+      document.querySelector('.tabs .on').classList.remove('on'); b.classList.add('on');
+      filter = b.getAttribute('data-f'); render();
+    });
+  });
+  render();
+
+  // ===== Instal (PWA) =====
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var deferred = null, btn = $('btnInstall');
+  if(!standalone) btn.classList.add('on');
+  addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+  addEventListener('appinstalled', function(){ btn.classList.remove('on'); });
+  btn.addEventListener('click', function(){
+    if(deferred){ deferred.prompt(); deferred.userChoice.then(function(){ deferred = null; }); return; }
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    $('howto').innerHTML = ios
+      ? '<li>Buka halaman ini di <b>Safari</b>.</li><li>Ketuk tombol <b>Bagikan</b> (kotak dengan panah ke atas).</li><li>Pilih <b>Tambah ke Layar Utama</b>.</li>'
+      : '<li>Buka menu browser <b>⋮</b> di pojok kanan atas.</li><li>Pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.</li><li>Ikon Amajing Portal muncul di layar HP / laptop.</li>';
+    $('sheet').classList.add('on');
+  });
+  $('sheetOk').addEventListener('click', function(){ $('sheet').classList.remove('on'); });
+
+  if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('sw.js');
+})();
+</script>
+</body>
+</html>
