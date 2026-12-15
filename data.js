@@ -1,0 +1,62 @@
+// ===== Daftar game dan aplikasi. Tambah atau ubah di sini saja. =====
+// url kosong = tampil "Segera hadir". Alamat dibuat relatif supaya bisa diuji di server lokal.
+// id game harus sama dengan window.AMJ_GAME di index.html game itu.
+(function () {
+  var BASE = location.hostname.indexOf('github.io') > -1 || location.port === '8810' ? '../' : 'https://amajing-grace-2026.github.io/';
+  window.KATEGORI = ['Balapan', 'Usaha', 'Simulasi', 'Aksi'];
+  window.GAMES = [
+    { id: 'neonrush', nama: 'Neon Rush', sampul: 'sampul/neon.jpg', url: BASE + 'Gamebalap/', kategori: ['Balapan', 'Aksi'],
+      desk: 'Balap mobil 3D di jalanan kota Malang dan kota Neopolis.',
+      isi: 'Pilih mobil pertamamu, keliling kota, lalu masuk ke titik balapan. Menang memberi uang dan REP untuk membeli mobil baru, menaikkan mesin, dan mengecat bodi sesuai seleramu.',
+      cara: ['Pilih kota di layar masuk, lalu main sebagai Tamu atau buat akun.', 'Laptop: WASD atau panah untuk menyetir, Spasi rem tangan, Shift nitro. HP: tombol di layar.', 'Datangi penanda di peta untuk mulai balapan.'],
+      layar: 'Mendatar', alat: 'HP dan laptop', ukuran: 'Besar, butuh perangkat cukup kuat', kata: 'mobil racing 3d drift' },
+    { id: 'warungkopi', nama: 'Warung Kopi Naik Kelas', sampul: 'sampul/warung.jpg', url: BASE + 'ul8v-ddod-vdh3/', kategori: ['Usaha', 'Simulasi'],
+      desk: 'Dari gerobak kopi sampai punya kafe sendiri di ruko.',
+      isi: 'Racik pesanan sebelum pelanggan bosan menunggu, bayar sewa tiap malam, dan sisihkan untung untuk naik tahap. Setelah punya ruko, giliranmu mengatur staf, stok, meja, dan iklan.',
+      cara: ['Lihat pesanan di atas kepala pelanggan.', 'Ketuk bahan sesuai resep, lalu sajikan.', 'Malam hari: belanja alat, menu baru, dan naik tahap.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'kopi kafe bisnis gerobak barista' },
+    { id: 'tokokomputer', nama: 'Toko Komputer', sampul: 'sampul/toko.jpg', url: BASE + 'ti35-1ipi-t3en/', kategori: ['Usaha', 'Simulasi'], baru: true,
+      desk: 'Mulai sebagai sales, jadi manajer, lalu pemilik jaringan toko.',
+      isi: 'Layani pembeli laptop sesuai kebutuhan dan anggaran mereka. Di bab berikutnya kamu mengatur staf, bersaing harga dengan toko sebelah, sampai membuka cabang di sembilan distrik kota.',
+      cara: ['Mulai dengan modal Rp100 juta dan belanja stok pertamamu.', 'Dengarkan kebutuhan pembeli, lalu tawarkan laptop yang cocok.', 'Mau coba cepat? Pilih mode demo dan langsung jadi sales, manajer, atau pemilik.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'laptop bisnis sales manager cabang' },
+    { id: 'dunia', nama: 'Dunia Awal', sampul: 'sampul/dunia.jpg', url: BASE + 'dunia-awal/', kategori: ['Simulasi'],
+      desk: 'Simulasi Adam dan Hawa, keturunannya, dan lahirnya peradaban.',
+      isi: 'Dunia kecil yang berjalan sendiri. Amati keluarga pertama bertahan hidup, menemukan api, membangun desa, dan melewati zaman demi zaman. Setiap dunia berbeda.',
+      cara: ['Tekan Mulai Simulasi, lalu atur kecepatan waktu.', 'Klik seseorang untuk membaca pikiran dan kisah hidupnya.', 'Simulasi berakhir setelah 15 menit, atau nyalakan mode Tanpa batas.'],
+      layar: 'Mendatar disarankan', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'adam hawa sejarah peradaban evolusi' },
+    { id: 'ojek', nama: 'Ojek Hujan', sampul: 'sampul/ojek.jpg', url: BASE + '5gcx-64k1-i1w1/', kategori: ['Aksi', 'Balapan'], label: 'Demo',
+      desk: 'Antar penumpang di tengah hujan. Awas licin!',
+      isi: 'Satu shift, tiga menit. Jemput penumpang, cari jalan tercepat, dan hindari genangan serta mobil. Makin cepat sampai, makin besar bonusnya.',
+      cara: ['Ikuti panah kuning, lalu lewat pelan di penandanya untuk jemput dan antar.', 'Laptop: tombol panah atau WASD. HP: tombol di layar.', 'Pelan di genangan supaya tidak jatuh.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'motor ojol hujan antar' },
+    { id: 'ngebut', nama: 'Ngebut Malang', sampul: 'sampul/ngebut.jpg', url: '', kategori: ['Balapan'],
+      desk: 'Balap motor dari mata pengendara di jalan asli Malang.',
+      isi: 'Peta jalannya diambil dari OpenStreetMap, jadi kamu melewati jalan dan bangunan terkenal yang benar-benar ada di Malang.',
+      cara: ['W atau panah atas untuk gas, A dan D untuk belok, Shift nitro.', 'Pilih rute balapan atau keliling bebas.', 'Tekan M untuk membuka peta dan GPS.'],
+      layar: 'Mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'motor fpv peta malang' }
+  ];
+  window.APPS = [
+    { id: 'player', nama: 'Amajing Player', desk: 'Putar MP3/MP4, YouTube, Drive & radio. Bisa bikin playlist.', ikon: 'ikon/player.png', url: BASE + 'lr3i-8m3d-lqir/', kata: 'mp3 mp4 musik lagu video radio playlist' },
+    { id: 'converter', nama: 'Amajing Converter', desk: 'PDF ke Word dan sebaliknya, gabung/pecah PDF, gambar, video, MP3 & kalkulator.', ikon: 'ikon/converter.png', url: BASE + 'r5w8-pk3d-n7cz/', kata: 'pdf word jpg png heic gif kompres' },
+    { id: 'timestamp', nama: 'Amajing Timestamp', desk: 'Kamera selfie dengan cap jam, tanggal & lokasi untuk absen/visit.', ikon: 'ikon/timestamp.png', url: BASE + 'p6v3-wq8n-t2kx/', kata: 'kamera foto absen gps lokasi visit' },
+    { id: 'cuaca', nama: 'Amajing Cuaca', desk: 'Prakiraan cuaca 8 hari, hujan per 15 menit & kualitas udara.', ikon: 'ikon/cuaca.png', url: BASE + 'm4t7-cw2x-h9qd/', kata: 'weather hujan udara ispu' },
+    { id: 'notulen', nama: 'Amajing Notulen', desk: 'Rekam rapat, transkrip, terjemahan & ringkasan ke Word.', ikon: 'ikon/notulen.png', url: BASE + 'hogh-eba8-xowp/', kata: 'rapat meeting rekam transkrip gemini' },
+    { id: 'video', nama: 'Amajing Video', desk: 'Potong, percepat, gabung & ubah format video di browser.', ikon: 'ikon/video.svg', url: BASE + 'zhn5-b6jb-3gsp/', kata: 'trim cut merge convert' },
+    { id: 'vault', nama: 'Amajing Vault', desk: 'Kunci file dengan kata sandi (enkripsi .amj).', ikon: 'ikon/vault.png', url: BASE + 'cms7-d4fj-0vft/', kata: 'password enkripsi rahasia aman' },
+    { id: 'cerita', nama: 'Studio Cerita', desk: 'Dari ide jadi prompt video, komik & halaman cerita.', ikon: 'ikon/studio-cerita.png', url: BASE + 'eqnl-dj8s-saqg/', kata: 'komik prompt flow vids cerita' },
+    { id: 'sheet', nama: 'Amajing Sheet', desk: 'Spreadsheet seperti Excel: rumus, grafik, filter, buka & simpan .xlsx.', ikon: 'ikon/sheet.png', url: BASE + 'k9rv-x8jl-e3qg/', kata: 'excel xlsx csv tabel rumus spreadsheet grafik chart' }
+  ];
+  // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
+  window.TOKO = [
+    { id: 'av-motor', jenis: 'avatar', isi: '🛵', nama: 'Motor bebek', harga: 40 },
+    { id: 'av-kopi', jenis: 'avatar', isi: '☕', nama: 'Kopi tubruk', harga: 40 },
+    { id: 'av-kucing', jenis: 'avatar', isi: '🐈', nama: 'Kucing warung', harga: 60 },
+    { id: 'av-mobil', jenis: 'avatar', isi: '🏎️', nama: 'Mobil balap', harga: 100 },
+    { id: 'av-singa', jenis: 'avatar', isi: '🦁', nama: 'Singa', harga: 150 },
+    { id: 'av-mahkota', jenis: 'avatar', isi: '👑', nama: 'Mahkota', harga: 400 },
+    { id: 'tm-daun', jenis: 'tema', isi: '#7ed491', nama: 'Tema Kebun Teh', harga: 80 },
+    { id: 'tm-laut', jenis: 'tema', isi: '#67c7f0', nama: 'Tema Pantai Selatan', harga: 80 },
+    { id: 'tm-mawar', jenis: 'tema', isi: '#ff8fa8', nama: 'Tema Mawar Batu', harga: 120 }
+  ];
+})();
