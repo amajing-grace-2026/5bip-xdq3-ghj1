@@ -30,10 +30,10 @@
       isi: 'Satu shift, tiga menit. Jemput penumpang, cari jalan tercepat, dan hindari genangan serta mobil. Makin cepat sampai, makin besar bonusnya.',
       cara: ['Ikuti panah kuning, lalu lewat pelan di penandanya untuk jemput dan antar.', 'Laptop: tombol panah atau WASD. HP: tombol di layar.', 'Pelan di genangan supaya tidak jatuh.'],
       layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'motor ojol hujan antar' },
-    { id: 'ngebut', nama: 'Ngebut Malang', sampul: 'sampul/ngebut.jpg', url: '', kategori: ['Balapan'],
+    { id: 'ngebut', nama: 'Ngebut Malang', sampul: 'sampul/ngebut.jpg', url: BASE + '9g6v-wpau-xb59/', kategori: ['Balapan'], baru: true,
       desk: 'Balap motor dari mata pengendara di jalan asli Malang.',
       isi: 'Peta jalannya diambil dari OpenStreetMap, jadi kamu melewati jalan dan bangunan terkenal yang benar-benar ada di Malang.',
-      cara: ['W atau panah atas untuk gas, A dan D untuk belok, Shift nitro.', 'Pilih rute balapan atau keliling bebas.', 'Tekan M untuk membuka peta dan GPS.'],
+      cara: ['Laptop: W atau panah atas untuk gas, A dan D belok, Shift nitro. HP: tombol di layar.', 'Pilih rute balapan atau keliling bebas.', 'Buka peta dan GPS dengan tombol M, atau lewat menu jeda di HP.'],
       layar: 'Mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'motor fpv peta malang' }
   ];
   window.APPS = [
