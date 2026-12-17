@@ -34,7 +34,12 @@
       desk: 'Balap motor dari mata pengendara di jalan asli Malang.',
       isi: 'Peta jalannya diambil dari OpenStreetMap, jadi kamu melewati jalan dan bangunan terkenal yang benar-benar ada di Malang.',
       cara: ['Laptop: W atau panah atas untuk gas, A dan D belok, Shift nitro. HP: tombol di layar.', 'Pilih rute balapan atau keliling bebas.', 'Buka peta dan GPS dengan tombol M, atau lewat menu jeda di HP.'],
-      layar: 'Mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'motor fpv peta malang' }
+      layar: 'Mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'motor fpv peta malang' },
+    { id: 'towerdefense', nama: 'Tower Defense', sampul: 'sampul/tower.jpg', url: BASE + 'wm9d-83sq-y1cx/', kategori: ['Simulasi', 'Aksi'], baru: true,
+      desk: 'Bangun tower, upgrade, dan kombinasikan elemen untuk menahan gelombang musuh.',
+      isi: '10 level dengan jalur berliku dan 8 jenis tower. Setiap tower berubah bentuk saat di-upgrade. Ada tiga tingkat kesulitan.',
+      cara: ['Pilih tower di menu kanan, lalu klik titik kosong untuk membangun.', 'Mulai gelombang, upgrade tower dengan gold. Jual memberi 50% harga beli.', 'Laptop: angka 1-8 pilih tower, Spasi pause, Enter mulai gelombang.'],
+      layar: 'Mendatar', alat: 'Laptop (HP bisa, tampilan lebih kecil)', ukuran: 'Ringan', kata: 'tower defense strategi musuh gelombang elemen' }
   ];
   window.APPS = [
     { id: 'player', nama: 'Amajing Player', desk: 'Putar MP3/MP4, YouTube, Drive & radio. Bisa bikin playlist.', ikon: 'ikon/player.png', url: BASE + 'lr3i-8m3d-lqir/', kata: 'mp3 mp4 musik lagu video radio playlist' },

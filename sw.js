@@ -1,6 +1,6 @@
 // Service worker Amajing Portal — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis.
-const CACHE = 'amajing-portal-v5';
+const CACHE = 'amajing-portal-v6';
 const CORE = ['./', './index.html', './style.css', './sdk.js', './data.js', './app.js', './manifest.webmanifest', './brand/logo-kecil-gelap.svg',
   './brand/ikon-192.png', './brand/favicon-32.png'];
 
