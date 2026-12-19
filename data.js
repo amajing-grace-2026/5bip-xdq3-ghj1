@@ -59,7 +59,8 @@
     { id: 'healing', nama: 'Tes Tipe Healing & Liburan', desk: '20 soal. Tahu gaya liburanmu: Pencari Sunyi, Pemburu Kafe, Pejalan Pantai, atau Penjelajah Kota.', ikon: 'ikon/tes-healing.png', url: BASE + 't2hq-9mzk-w4px/', kata: 'tes healing liburan glamping kafe pantai kota wisata' },
     { id: 'pasangan', nama: 'Tes Gaya Pasangan', desk: '20 soal. Tahu gaya kamu dalam hubungan: Penyayang, Petualang, Perencana, atau Penjaga Ruang.', ikon: 'ikon/tes-pasangan.png', url: BASE + 'b6jn-3ffe-8usa/', kata: 'tes pasangan cinta hubungan jomblo kencan' },
     { id: 'keuangan', nama: 'Tes Gaya Keuangan', desk: '20 soal. Refleksi kebiasaan uangmu: Perencana Disiplin, Penikmat Hari Ini, Pengejar Peluang, atau Penjaga Aman.', ikon: 'ikon/tes-keuangan.png', url: BASE + 'x9dl-qr7v-c2hm/', kata: 'tes keuangan uang tabungan gaya hidup' },
-    { id: 'usia-hati', nama: 'Tes Usia Hati', desk: '20 soal lucu. Tahu usia hatimu: Jiwa Remaja, Jiwa Dewasa Muda, Jiwa Bijaksana, atau Jiwa Anak Ceria.', ikon: 'ikon/tes-usia-hati.png', url: BASE + 'p1ws-kt8e-y5ob/', kata: 'tes usia mental hati lucu kuis fun' }
+    { id: 'usia-hati', nama: 'Tes Usia Hati', desk: '20 soal lucu. Tahu usia hatimu: Jiwa Remaja, Jiwa Dewasa Muda, Jiwa Bijaksana, atau Jiwa Anak Ceria.', ikon: 'ikon/tes-usia-hati.png', url: BASE + 'p1ws-kt8e-y5ob/', kata: 'tes usia mental hati lucu kuis fun' },
+    { id: 'iq', nama: 'Tes IQ', desk: '20 soal logika, angka, kata, dan hitungan. Dapat estimasi skor dan gaya berpikirmu, dengan penjelasan tiap soal.', ikon: 'ikon/tes-iq.png', url: BASE + 'njvb-5tvp-ke9z/', kata: 'tes iq logika angka kecerdasan berpikir pola analogi' }
   ];
   // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
   window.TOKO = [
