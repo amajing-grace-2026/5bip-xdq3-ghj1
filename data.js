@@ -52,6 +52,10 @@
     { id: 'cerita', nama: 'Studio Cerita', desk: 'Dari ide jadi prompt video, komik & halaman cerita.', ikon: 'ikon/studio-cerita.png', url: BASE + 'eqnl-dj8s-saqg/', kata: 'komik prompt flow vids cerita' },
     { id: 'sheet', nama: 'Amajing Sheet', desk: 'Spreadsheet seperti Excel: rumus, grafik, filter, buka & simpan .xlsx.', ikon: 'ikon/sheet.png', url: BASE + 'k9rv-x8jl-e3qg/', kata: 'excel xlsx csv tabel rumus spreadsheet grafik chart' }
   ];
+  // Tes gratis (tab Tes). Tiap tes punya halamannya sendiri, hasilnya disimpan di browser.
+  window.TES = [
+    { id: 'kesiapan', nama: 'Tes Kesiapan Karier di Era AI', desk: '20 soal. Tahu gaya kamu menghadapi AI di dunia kerja: Penjelajah Teknologi, Perancang Strategi, Penguat Manusia, atau Pembelajar Bertahap.', ikon: 'ikon/kesiapan-karier.png', url: BASE + 'r3vk-6dhw-nb7y/', kata: 'tes karier ai kerja kepribadian gaya pekerjaan' }
+  ];
   // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
   window.TOKO = [
     { id: 'av-motor', jenis: 'avatar', isi: '🛵', nama: 'Motor bebek', harga: 40 },
