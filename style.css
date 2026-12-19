@@ -98,6 +98,8 @@ progress::-moz-progress-bar{background:var(--aksen)}
 .apl a{display:flex;gap:14px;align-items:center;text-decoration:none;padding:12px;border-radius:var(--r);margin:0 -12px}
 .apl a:hover{background:var(--bg2)}
 .apl img{width:54px;height:54px;border-radius:14px;flex:none;object-fit:cover}
+.apl .nanti{display:flex;gap:14px;align-items:center;padding:12px;margin:0 -12px;opacity:.55}
+.apl .nanti small{display:block;color:var(--aksen);font-size:13px;font-weight:700}
 .apl b{display:block}
 .apl span{color:var(--muted);font-size:14.5px;line-height:1.35;display:block}
 

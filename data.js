@@ -54,7 +54,14 @@
   ];
   // Tes gratis (tab Tes). Tiap tes punya halamannya sendiri, hasilnya disimpan di browser.
   window.TES = [
-    { id: 'kesiapan', nama: 'Tes Kesiapan Karier di Era AI', desk: '20 soal. Tahu gaya kamu menghadapi AI di dunia kerja: Penjelajah Teknologi, Perancang Strategi, Penguat Manusia, atau Pembelajar Bertahap.', ikon: 'ikon/kesiapan-karier.png', url: BASE + 'r3vk-6dhw-nb7y/', kata: 'tes karier ai kerja kepribadian gaya pekerjaan' }
+    { id: 'kesiapan', nama: 'Tes Kesiapan Karier di Era AI', desk: '20 soal. Tahu gaya kamu menghadapi AI di dunia kerja: Penjelajah Teknologi, Perancang Strategi, Penguat Manusia, atau Pembelajar Bertahap.', ikon: 'ikon/kesiapan-karier.png', url: BASE + 'r3vk-6dhw-nb7y/', kata: 'tes karier ai kerja kepribadian gaya pekerjaan' },
+    { id: 'minat-sd', nama: 'Tes Minat & Bakat SD', desk: '12 soal dengan bahasa sederhana. Tahu minat dan bakatmu, lengkap dengan penjelasan tiap jawaban.', ikon: 'ikon/tes-sd.svg', url: '', kata: 'tes minat bakat sd anak sekolah seni sains olahraga' },
+    { id: 'minat-smp', nama: 'Tes Minat & Bakat SMP', desk: '16 soal tentang kebiasaan dan pelajaranmu. Hasilnya memberi saran ekskul dan pelajaran yang cocok.', ikon: 'ikon/tes-smp.svg', url: '', kata: 'tes minat bakat smp ekskul pelajaran' },
+    { id: 'minat-sma', nama: 'Tes Minat & Bakat SMA', desk: '20 soal situasi nyata. Hasilnya memberi contoh jurusan dan bidang kuliah yang sejalan.', ikon: 'ikon/tes-sma.svg', url: '', kata: 'tes minat bakat sma jurusan kuliah karier' },
+    { id: 'healing', nama: 'Tes Tipe Healing & Liburan', desk: '20 soal. Tahu gaya liburanmu: Pencari Sunyi, Pemburu Kafe, Pejalan Pantai, atau Penjelajah Kota.', ikon: 'ikon/tes-healing.png', url: BASE + 't2hq-9mzk-w4px/', kata: 'tes healing liburan glamping kafe pantai kota wisata' },
+    { id: 'pasangan', nama: 'Tes Gaya Pasangan', desk: '20 soal. Tahu gaya kamu dalam hubungan: Penyayang, Petualang, Perencana, atau Penjaga Ruang.', ikon: 'ikon/tes-pasangan.png', url: BASE + 'b6jn-3ffe-8usa/', kata: 'tes pasangan cinta hubungan jomblo kencan' },
+    { id: 'keuangan', nama: 'Tes Gaya Keuangan', desk: '20 soal. Refleksi kebiasaan uangmu: Perencana Disiplin, Penikmat Hari Ini, Pengejar Peluang, atau Penjaga Aman.', ikon: 'ikon/tes-keuangan.png', url: BASE + 'x9dl-qr7v-c2hm/', kata: 'tes keuangan uang tabungan gaya hidup' },
+    { id: 'usia-hati', nama: 'Tes Usia Hati', desk: '20 soal lucu. Tahu usia hatimu: Jiwa Remaja, Jiwa Dewasa Muda, Jiwa Bijaksana, atau Jiwa Anak Ceria.', ikon: 'ikon/tes-usia-hati.png', url: BASE + 'p1ws-kt8e-y5ob/', kata: 'tes usia mental hati lucu kuis fun' }
   ];
   // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
   window.TOKO = [

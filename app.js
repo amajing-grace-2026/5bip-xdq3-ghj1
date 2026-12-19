@@ -52,7 +52,11 @@
     return '<a class="game' + (g.url ? '' : ' nanti') + '" href="#/game/' + g.id + '"><div class="gbr"><img src="' + g.sampul + '" alt="" loading="lazy" width="960" height="540">' +
       (cap ? '<span class="cap">' + cap + '</span>' : '') + '</div><h3>' + esc(g.nama) + '</h3><p>' + esc(g.desk) + '</p></a>';
   }
-  function apl(a) { return '<a href="' + a.url + '" target="_blank" rel="noopener"><img src="' + a.ikon + '" alt="" loading="lazy"><div><b>' + esc(a.nama) + '</b><span>' + esc(a.desk) + '</span></div></a>'; }
+  // Tes atau aplikasi tanpa url tampil redup dengan "Segera hadir" (tidak bisa diklik)
+  function apl(a) {
+    var isi = '<img src="' + a.ikon + '" alt="" loading="lazy"><div><b>' + esc(a.nama) + '</b><span>' + esc(a.desk) + (a.url ? '' : '<small>Segera hadir</small>') + '</span></div>';
+    return a.url ? '<a href="' + a.url + '" target="_blank" rel="noopener">' + isi + '</a>' : '<div class="nanti">' + isi + '</div>';
+  }
   function cocok(x) { return !cari || (x.nama + ' ' + x.desk + ' ' + (x.kata || '') + ' ' + (x.kategori || []).join(' ')).toLowerCase().indexOf(cari) > -1; }
   function rak() {
     var l = GAMES.filter(function (g) { return (kat === 'Semua' || g.kategori.indexOf(kat) > -1) && cocok(g); });
