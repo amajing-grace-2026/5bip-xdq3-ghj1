@@ -102,6 +102,9 @@
     tes: function () {
       return '<section><h1 class="hal">Tes</h1><p class="ket" style="margin:8px 0 18px">Tes singkat gratis dari Amajing Labs. Hasilnya langsung terlihat dan bisa dibagikan.</p><div class="apl">' + TES.map(apl).join('') + '</div></section>';
     },
+    perpustakaan: function () {
+      return '<section><h1 class="hal">Perpustakaan</h1><p class="ket" style="margin:8px 0 18px">Belajar terus. Materi gratis dari Amajing Labs, buka PDF-nya langsung di browser.</p><div class="apl">' + PUSTAKA.map(apl).join('') + '</div></section>';
+    },
     koin: function (d) {
       var sisa = R.promoMaks - d.kini.promo;
       return '<section><h1 class="hal">Koinmu</h1><div class="saldo">' + koin(d.koin) + '</div>' +
@@ -128,7 +131,7 @@
     var g = nama === 'game' && gameId(r[1]);
     $('isi').innerHTML = HAL[nama](d, r[1]);
     if (nama === 'beranda') { rak(); $('q').addEventListener('input', function () { cari = this.value.trim().toLowerCase(); rak(); }); }
-    document.title = (g ? g.nama + ' · ' : nama === 'aplikasi' ? 'Aplikasi · ' : nama === 'tes' ? 'Tes · ' : nama === 'koin' ? 'Koin · ' : '') + 'Amajing Portal';
+    document.title = (g ? g.nama + ' · ' : nama === 'aplikasi' ? 'Aplikasi · ' : nama === 'tes' ? 'Tes · ' : nama === 'perpustakaan' ? 'Perpustakaan · ' : nama === 'koin' ? 'Koin · ' : '') + 'Amajing Portal';
     var m = nama === 'beranda' || nama === 'game' ? 'game' : nama;
     semua('nav.menu a', function (a) { if (a.getAttribute('data-m') === m) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     $('saldo').textContent = angka(d.koin);

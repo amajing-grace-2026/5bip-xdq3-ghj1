@@ -64,6 +64,18 @@
     { id: 'kepribadian', nama: 'Tes Kepribadian', desk: '20 soal. Tahu kepribadianmu: Melankolis, Sanguin, Koleris, atau Plegmatis, dengan penjelasan tiap jawaban.', ikon: 'ikon/tes-kepribadian.png', url: BASE + '5qof-xopw-3jzj/', kata: 'tes kepribadian melankolis sanguin koleris plegmatis temperamen' },
     { id: 'entrepreneur', nama: 'Seberapa Entrepreneur kamu?', desk: '36 soal, 12 parameter. Tahu level entrepreneurmu lewat diagram radar, dengan catatan untuk setiap jawaban.', ikon: 'ikon/tes-entrepreneur.png', url: BASE + 'x7kq-m3rd-p9vt/', kata: 'tes entrepreneur wirausaha bisnis usaha jiwa pengusaha radar' }
   ];
+  // Tab Perpustakaan: daftar PDF. Tambah PDF baru = taruh berkasnya di folder pdf/ repo materi-marketing (k4fz-7hdv-w9qt), lalu tambah satu baris di sini.
+  var BM = 'https://amajing-grace-2026.github.io/k4fz-7hdv-w9qt/';
+  window.PUSTAKA = [
+    { id: 'gabungan', nama: 'Semua materi psikologi bisnis', desk: '7 topik dalam satu PDF dengan daftar isi: peak-end rule, loss aversion, anchoring, decoy, social proof, reciprocity, dan scarcity.', ikon: 'ikon/materi.svg', url: BM + 'pdf/gabungan-psikologi-bisnis.pdf', kata: 'marketing psikologi bisnis gabungan semua' },
+    { id: 'peak-end', nama: 'Peak-End Rule', desk: 'Orang menilai pengalaman dari puncak dan akhirnya saja, bukan dari total durasi.', ikon: 'ikon/materi.svg', url: BM + 'pdf/peak-end-rule-kahneman.pdf', kata: 'kahneman pengalaman pelanggan akhir puncak' },
+    { id: 'loss', nama: 'Loss Aversion', desk: 'Kerugian terasa lebih berat daripada keuntungan yang setara.', ikon: 'ikon/materi.svg', url: BM + 'pdf/loss-aversion.pdf', kata: 'kerugian takut kehilangan prospect theory' },
+    { id: 'anchoring', nama: 'Anchoring', desk: 'Angka pertama yang dilihat memengaruhi penilaian berikutnya.', ikon: 'ikon/materi.svg', url: BM + 'pdf/anchoring.pdf', kata: 'harga coret jangkar negosiasi' },
+    { id: 'decoy', nama: 'Efek Decoy', desk: 'Satu pilihan pembanding bisa membuat pilihan target terlihat lebih menarik.', ikon: 'ikon/materi.svg', url: BM + 'pdf/decoy-effect.pdf', kata: 'paket umpan pilihan pembanding asymmetric' },
+    { id: 'social', nama: 'Social Proof', desk: 'Orang mengikuti perilaku orang lain saat tidak yakin.', ikon: 'ikon/materi.svg', url: BM + 'pdf/social-proof.pdf', kata: 'testimoni ulasan bukti sosial rating' },
+    { id: 'reciprocity', nama: 'Reciprocity', desk: 'Pemberian di awal mendorong timbal balik.', ikon: 'ikon/materi.svg', url: BM + 'pdf/reciprocity.pdf', kata: 'gratis bonus referral timbal balik' },
+    { id: 'scarcity', nama: 'Scarcity', desk: 'Yang terbatas atau hampir habis terasa lebih berharga.', ikon: 'ikon/materi.svg', url: BM + 'pdf/scarcity.pdf', kata: 'stok terbatas kuota batas waktu kelangkaan' }
+  ];
   // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
   window.TOKO = [
     { id: 'av-motor', jenis: 'avatar', isi: '🛵', nama: 'Motor bebek', harga: 40 },
