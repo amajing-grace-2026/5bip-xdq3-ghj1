@@ -76,7 +76,8 @@
     { id: 'decoy', nama: 'Efek Decoy', desk: 'Satu pilihan pembanding bisa membuat pilihan target terlihat lebih menarik.', ikon: 'ikon/materi.svg', url: baca('pdf/decoy-effect.pdf', 'Efek Decoy'), kata: 'paket umpan pilihan pembanding asymmetric' },
     { id: 'social', nama: 'Social Proof', desk: 'Orang mengikuti perilaku orang lain saat tidak yakin.', ikon: 'ikon/materi.svg', url: baca('pdf/social-proof.pdf', 'Social Proof'), kata: 'testimoni ulasan bukti sosial rating' },
     { id: 'reciprocity', nama: 'Reciprocity', desk: 'Pemberian di awal mendorong timbal balik.', ikon: 'ikon/materi.svg', url: baca('pdf/reciprocity.pdf', 'Reciprocity'), kata: 'gratis bonus referral timbal balik' },
-    { id: 'scarcity', nama: 'Scarcity', desk: 'Yang terbatas atau hampir habis terasa lebih berharga.', ikon: 'ikon/materi.svg', url: baca('pdf/scarcity.pdf', 'Scarcity'), kata: 'stok terbatas kuota batas waktu kelangkaan' }
+    { id: 'scarcity', nama: 'Scarcity', desk: 'Yang terbatas atau hampir habis terasa lebih berharga.', ikon: 'ikon/materi.svg', url: baca('pdf/scarcity.pdf', 'Scarcity'), kata: 'stok terbatas kuota batas waktu kelangkaan' },
+    { id: 'jilid2', nama: 'Bacaan Riset Psikologi Bisnis, Jilid 2', desk: '5 penelitian: framing, default, IKEA effect, goal gradient, dan choice overload.', ikon: 'ikon/materi.svg', url: baca('pdf/bacaan-riset-jilid-2.pdf', 'Bacaan Riset Psikologi Bisnis, Jilid 2'), kata: 'framing default ikea goal gradient choice overload pilihan riset' }
   ];
   // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
   window.TOKO = [
