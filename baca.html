@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#10162a">
+<title>Baca · Amajing Portal</title>
+<link rel="icon" href="brand/favicon-32.png">
+<link rel="stylesheet" href="baca.css?v=15">
+</head>
+<body>
+<header class="bar atas">
+  <a class="tbl" id="tutup" href="index.html#/perpustakaan" aria-label="Kembali ke Perpustakaan">‹ <span>Perpustakaan</span></a>
+  <h1 id="judul">Memuat buku…</h1>
+  <a class="tbl" id="unduh" href="#" download aria-label="Unduh PDF">⤓</a>
+  <button class="tbl" id="layar" type="button" aria-label="Layar penuh">⛶</button>
+</header>
+<main id="meja">
+  <div id="buku" aria-roledescription="buku" aria-label="Halaman buku. Geser ke kiri untuk halaman berikutnya.">
+    <div class="hal kiri" id="hKiri"></div>
+    <div class="hal kanan" id="hKanan"></div>
+    <div class="lembar" id="lembar" hidden>
+      <div class="muka" id="lMuka"><i class="bayang"></i></div>
+      <div class="punggung" id="lPunggung"><i class="bayang"></i></div>
+    </div>
+  </div>
+  <p id="pesan" role="status"></p>
+</main>
+<footer class="bar bawah">
+  <button class="tbl besar" id="mundur" type="button" aria-label="Halaman sebelumnya">‹</button>
+  <input id="geser" type="range" min="1" max="1" value="1" aria-label="Pilih halaman">
+  <span id="nomor" aria-live="polite">–</span>
+  <button class="tbl besar" id="maju" type="button" aria-label="Halaman berikutnya">›</button>
+</footer>
+<script type="module" src="baca.js?v=15"></script>
+</body>
+</html>

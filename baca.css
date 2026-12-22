@@ -1,0 +1,63 @@
+/* Pembaca buku Amajing Portal: halaman PDF dibalik seperti buku fisik. */
+:root{--bg:#10162a;--bar:#141b31;--line:#2c3859;--text:#f2f4fb;--muted:#a9b3cf;--aksen:#ffb347;--atas:52px;--bawah:60px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 50% 40%,#1e2848,var(--bg) 70%);color:var(--text);overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:2px}
+
+.bar{position:fixed;left:0;right:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--bar);transition:transform .25s}
+.atas{top:0;height:calc(var(--atas) + env(safe-area-inset-top));padding:env(safe-area-inset-top) 10px 0;border-bottom:1px solid var(--line)}
+.bawah{bottom:0;height:calc(var(--bawah) + env(safe-area-inset-bottom));padding:0 10px env(safe-area-inset-bottom);border-top:1px solid var(--line)}
+body.fokus .atas{transform:translateY(-100%)}
+body.fokus .bawah{transform:translateY(100%)}
+.atas h1{flex:1;min-width:0;margin:0;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.tbl{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:99px;background:none;
+  color:var(--text);font:600 15px/1 inherit;text-decoration:none;cursor:pointer}
+.tbl:hover{background:#ffffff14}
+.tbl.besar{font-size:30px;padding-bottom:4px}
+.tbl:disabled{opacity:.3;cursor:default;background:none}
+#tutup{font-size:22px}
+#tutup span{font-size:15px}
+@media (max-width:520px){#tutup span{display:none}}
+#geser{flex:1;min-width:0;accent-color:var(--aksen);height:32px}
+#nomor{flex:none;min-width:64px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+
+#meja{position:fixed;inset:calc(var(--atas) + env(safe-area-inset-top)) 0 calc(var(--bawah) + env(safe-area-inset-bottom));display:grid;place-items:center;transition:inset .25s}
+body.fokus #meja{inset:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#buku{position:relative;width:var(--bw,300px);height:var(--ph,420px);perspective:2600px;touch-action:pan-y pinch-zoom;cursor:grab}
+#buku.tarik{cursor:grabbing}
+.hal,.muka,.punggung{position:absolute;top:0;width:var(--pw,300px);height:100%;background:#fff;overflow:hidden}
+.hal img,.muka img,.punggung img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.hal.kiri{left:0;border-radius:4px 0 0 4px}
+.hal:not(.kosong){box-shadow:0 18px 44px #0008}
+.hal.kanan{left:var(--kanan,0);border-radius:0 4px 4px 0}
+#buku.satu .hal.kiri{display:none}
+#buku.satu .hal.kanan{border-radius:3px}
+.hal.kosong,.muka.kosong,.punggung.kosong{background:none;box-shadow:none}
+.hal.muat::after,.muka.muat::after,.punggung.muat::after{content:"Memuat halaman…";position:absolute;inset:0;display:grid;place-items:center;color:#8a93ad;font-size:14px}
+/* lipatan tengah buku */
+#buku:not(.satu) .hal.kiri:not(.kosong){box-shadow:inset -18px 0 22px -16px #0005,0 18px 44px #0008}
+#buku:not(.satu) .hal.kanan:not(.kosong){box-shadow:inset 18px 0 22px -16px #0004,0 18px 44px #0008}
+/* bayangan lembar yang sedang dibalik jatuh ke halaman di bawahnya */
+.hal .jatuh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000 0,#0006 100%);opacity:0}
+
+.lembar{position:absolute;top:0;left:var(--kanan,0);width:var(--pw,300px);height:100%;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform;z-index:3}
+.lembar.jalan{transition:transform var(--durasi,.5s) cubic-bezier(.25,.75,.35,1)}
+.muka,.punggung{left:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.muka{border-radius:0 4px 4px 0}
+.punggung{transform:rotateY(180deg);border-radius:4px 0 0 4px}
+#buku.satu .punggung:not(.isi){background:linear-gradient(90deg,#e9ecf2,#fbfbfd)}
+.bayang{position:absolute;inset:0;pointer-events:none;opacity:0}
+.muka .bayang{background:linear-gradient(90deg,#0000 40%,#0005 100%)}
+.punggung .bayang{background:linear-gradient(270deg,#0000 40%,#0004 100%)}
+
+#pesan{position:absolute;left:16px;right:16px;bottom:16px;margin:0;text-align:center;color:var(--muted);font-size:14px;pointer-events:none}
+#pesan.galat{position:static;color:var(--text);font-size:16px;max-width:420px;margin:auto;pointer-events:auto}
+#pesan a{color:var(--aksen)}
+@media (prefers-reduced-motion:reduce){.lembar.jalan{transition-duration:.01s}.bar,#meja{transition:none}}
+.hal.kiri .jatuh{background:linear-gradient(270deg,#0000 0,#0006 100%)}
+/* HP mendatar: halaman selebar layar, digulir ke bawah */
+body.gulir #meja{display:block;overflow-y:auto;padding:12px 0;-webkit-overflow-scrolling:touch}
+body.gulir #buku{margin:0 auto}

@@ -55,7 +55,7 @@
   // Tes atau aplikasi tanpa url tampil redup dengan "Segera hadir" (tidak bisa diklik)
   function apl(a) {
     var isi = '<img src="' + a.ikon + '" alt="" loading="lazy"><div><b>' + esc(a.nama) + '</b><span>' + esc(a.desk) + (a.url ? '' : '<small>Segera hadir</small>') + '</span></div>';
-    return a.url ? '<a href="' + a.url + '" target="_blank" rel="noopener">' + isi + '</a>' : '<div class="nanti">' + isi + '</div>';
+    return a.url ? '<a href="' + a.url + '"' + (a.url.indexOf('baca.html') === 0 ? '' : ' target="_blank" rel="noopener"') + '>' + isi + '</a>' : '<div class="nanti">' + isi + '</div>';
   }
   function cocok(x) { return !cari || (x.nama + ' ' + x.desk + ' ' + (x.kata || '') + ' ' + (x.kategori || []).join(' ')).toLowerCase().indexOf(cari) > -1; }
   function rak() {
