@@ -54,6 +54,7 @@
   ];
   // Tes gratis (tab Tes). Tiap tes punya halamannya sendiri, hasilnya disimpan di browser.
   window.TES = [
+    { id: 'critical-thinking', nama: 'Tes Critical Thinking', desk: '18 tantangan interaktif. Dapat angka critical thinking-mu dari 0 sampai 100, pembahasan tiap soal, dan cara menaikkannya.', ikon: 'ikon/tes-critical-thinking.png', url: BASE + '0el3-l3z7-ietr/', kata: 'tes critical thinking berpikir kritis logika nalar argumen bias asumsi data' },
     { id: 'kesiapan', nama: 'Tes Kesiapan Karier di Era AI', desk: '20 soal. Tahu gaya kamu menghadapi AI di dunia kerja: Penjelajah Teknologi, Perancang Strategi, Penguat Manusia, atau Pembelajar Bertahap.', ikon: 'ikon/kesiapan-karier.png', url: BASE + 'r3vk-6dhw-nb7y/', kata: 'tes karier ai kerja kepribadian gaya pekerjaan' },
     { id: 'minat-bakat', nama: 'Tes Minat & Bakat', desk: 'Pilih jenjang SD, SMP, atau SMA, lalu jawab soal sesuai jenjangmu. Hasilnya: minat, bakat, dan penjelasan tiap jawaban.', ikon: 'ikon/tes-minat.svg', url: BASE + 'gcjt-rf32-35sn/', kata: 'tes minat bakat sd smp sma anak sekolah jurusan ekskul' },
     { id: 'healing', nama: 'Tes Tipe Healing & Liburan', desk: '20 soal. Tahu gaya liburanmu: Pencari Sunyi, Pemburu Kafe, Pejalan Pantai, atau Penjelajah Kota.', ikon: 'ikon/tes-healing.png', url: BASE + 't2hq-9mzk-w4px/', kata: 'tes healing liburan glamping kafe pantai kota wisata' },
