@@ -77,7 +77,7 @@
       var lanjut = terakhir(d)[0], siap = GAMES.filter(function (g) { return g.url && !g.label; });
       var g = lanjut || siap[Math.floor(Date.now() / 864e5) % siap.length], s = d.skor[g.id];
       utama = g.id;
-      return '<section><div class="panggung"><img src="' + g.sampul + '" alt="" width="960" height="540"><div class="teks"><div><small>' + (lanjut ? 'Lanjut bermain' : 'Pilihan hari ini') + '</small><h1>' + esc(g.nama) + '</h1><p>' +
+      return '<section><div class="panggung"><picture>' + (g.sampulHp ? '<source media="(max-width:720px)" srcset="' + g.sampulHp + '">' : '') + '<img src="' + (g.sampulLebar || g.sampul) + '" alt="" width="960" height="540"></picture><div class="teks"><div><small>' + (lanjut ? 'Lanjut bermain' : 'Pilihan hari ini') + '</small><h1>' + esc(g.nama) + '</h1><p>' +
         (lanjut ? (s ? 'Rekormu: ' + esc(s.teks) : 'Sudah main ' + lama(d.main[g.id].detik)) : esc(g.desk)) + '</p></div><a class="btn" href="' + g.url + '">' + (lanjut ? 'Lanjutkan' : 'Main sekarang') + '</a></div></div></section>' +
         '<section><div class="judul"><h2>Semua game</h2><span>' + GAMES.filter(function (x) { return x.url; }).length + ' bisa dimainkan</span></div><div class="saring"><input class="cari" id="q" type="search" placeholder="Cari game atau aplikasi" aria-label="Cari game atau aplikasi" autocomplete="off" value="' + esc(cari) + '"><div class="kat" role="group" aria-label="Kategori">' +
         ['Semua'].concat(KATEGORI).map(function (k) { return '<button type="button" data-a="kat" data-v="' + k + '" aria-pressed="' + (k === kat) + '">' + k + '</button>'; }).join('') +

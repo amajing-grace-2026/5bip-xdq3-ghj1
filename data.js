@@ -20,7 +20,7 @@
       isi: 'Layani pembeli laptop sesuai kebutuhan dan anggaran mereka. Di bab berikutnya kamu mengatur staf, bersaing harga dengan toko sebelah, sampai membuka cabang di sembilan distrik kota.',
       cara: ['Mulai dengan modal Rp100 juta dan belanja stok pertamamu.', 'Dengarkan kebutuhan pembeli, lalu tawarkan laptop yang cocok.', 'Mau coba cepat? Pilih mode demo dan langsung jadi sales, manajer, atau pemilik.'],
       layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'laptop bisnis sales manager cabang' },
-    { id: 'dunia', nama: 'Dunia Awal', sampul: 'sampul/dunia.jpg', url: BASE + 'dunia-awal/', kategori: ['Simulasi'],
+    { id: 'dunia', nama: 'Dunia Awal', sampul: 'sampul/dunia.jpg', sampulLebar: 'sampul/dunia-lebar.jpg', sampulHp: 'sampul/dunia-hp.jpg', url: BASE + 'dunia-awal/', kategori: ['Simulasi'],
       desk: 'Simulasi Adam dan Hawa, keturunannya, dan lahirnya peradaban.',
       isi: 'Dunia kecil yang berjalan sendiri. Amati keluarga pertama bertahan hidup, menemukan api, membangun desa, dan melewati zaman demi zaman. Setiap dunia berbeda.',
       cara: ['Tekan Mulai Simulasi, lalu atur kecepatan waktu.', 'Klik seseorang untuk membaca pikiran dan kisah hidupnya.', 'Simulasi berakhir setelah 15 menit, atau nyalakan mode Tanpa batas.'],
