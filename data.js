@@ -37,9 +37,9 @@
       layar: 'Mendatar', alat: 'HP dan laptop', ukuran: 'Sedang', kata: 'motor fpv peta malang' },
     { id: 'towerdefense', nama: 'Amajing Defender', sampul: 'sampul/tower.jpg', url: BASE + 'wm9d-83sq-y1cx/', kategori: ['Simulasi', 'Aksi'], baru: true,
       desk: 'Bangun tower, upgrade, dan kombinasikan elemen untuk menahan gelombang musuh.',
-      isi: '10 level dengan jalur berliku, 8 jenis tower, dan 36 skin: samurai, koboi, bajak laut, naga, dan lainnya. Ada tiga tingkat kesulitan.',
-      cara: ['Pilih tower di menu kanan, lalu klik titik kosong untuk membangun.', 'Mulai gelombang, upgrade tower dengan gold. Jual memberi 50% harga beli.', 'Laptop: angka 1-8 pilih tower, Spasi pause, Enter mulai gelombang.'],
-      layar: 'Mendatar', alat: 'Laptop (HP bisa, tampilan lebih kecil)', ukuran: 'Ringan', kata: 'tower defense strategi musuh gelombang elemen' }
+      isi: '100 level di 10 dunia, 26 jenis monster, 8 jenis tower yang bisa di-upgrade sampai level 5, dan 36 skin. Ada juga mode Tanpa Batas dengan papan 5 teratas.',
+      cara: ['Ketuk lingkaran kosong, lalu pilih tower untuk membangun.', 'Mulai gelombang, upgrade tower dengan gold. Jual memberi 50% harga beli.', 'Laptop: angka 1-8 pilih tower, Spasi pause, Enter mulai gelombang.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'tower defense strategi musuh gelombang elemen' }
   ];
   window.APPS = [
     { id: 'player', nama: 'Amajing Player', desk: 'Putar MP3/MP4, YouTube, Drive & radio. Bisa bikin playlist.', ikon: 'ikon/player.png', url: BASE + 'lr3i-8m3d-lqir/', kata: 'mp3 mp4 musik lagu video radio playlist' },
