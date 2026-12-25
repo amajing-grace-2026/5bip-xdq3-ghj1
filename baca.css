@@ -19,6 +19,9 @@ body.fokus .bawah{transform:translateY(100%)}
 .tbl.besar{font-size:30px;padding-bottom:4px}
 .tbl:disabled{opacity:.3;cursor:default;background:none}
 #tutup{font-size:22px}
+#kecil,#besar{min-width:40px;padding:0 6px;font-size:15px}
+#besar{font-size:19px}
+@media (max-width:380px){#kecil,#besar{min-width:34px;padding:0 3px}}
 #tutup span{font-size:15px}
 @media (max-width:520px){#tutup span{display:none}}
 #geser{flex:1;min-width:0;accent-color:var(--aksen);height:32px}

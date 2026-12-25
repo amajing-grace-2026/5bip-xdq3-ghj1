@@ -11,12 +11,20 @@ const hKiri = $('hKiri'), hKanan = $('hKanan');
 const jatuh = document.createElement('i'); jatuh.className = 'jatuh';
 const bMuka = lMuka.querySelector('.bayang'), bPunggung = lPunggung.querySelector('.bayang');
 const SIMPAN = 'amj_baca_v1';
+const SKALA_SIMPAN = 'amj_baca_skala';
+const SKALA_LEVEL = [1, 1.25, 1.5, 1.75, 2];   // perbesar halaman: 100%, 125%, 150%, 175%, 200%
+let skala = 1;
+try {
+  const s = +localStorage.getItem(SKALA_SIMPAN);
+  if (SKALA_LEVEL.indexOf(s) > -1) skala = s;
+} catch (e) { /* penyimpanan diblokir */ }
 
 const q = new URLSearchParams(location.search);
 let doc = null, N = 0, rasio = 1.414;      // rasio = tinggi / lebar halaman
 let dua = false;                            // mode dua halaman
 let hal = 1;                                // halaman pertama yang terlihat (mode satu) / halaman kanan atau kiri pertama
 let pw = 300, ph = 420;
+let halTampil = 0;                          // halaman yang terakhir ditampilkan
 let gerak = null;                           // balikan yang sedang berjalan
 const gambar = new Map();                   // nomor halaman -> Promise<url gambar>
 let ukuranGambar = 0;
@@ -96,7 +104,7 @@ function tampil() {
   const s = lembarDari(hal);
   const a = dua ? Math.max(1, kiriDari(s)) : hal, b = dua ? Math.min(N, kananDari(s)) : hal;
   $('nomor').textContent = (a === b ? a : a + '–' + b) + ' / ' + N;
-  if ($('geser').value != hal) $('meja').scrollTop = 0;
+  if (halTampil !== hal) { $('meja').scrollTop = 0; $('meja').scrollLeft = 0; halTampil = hal; }   // halaman baru dibaca dari kiri atas
   $('geser').value = hal;
   $('mundur').disabled = !bisa(-1); $('maju').disabled = !bisa(1);
   siapkanSekitar();
@@ -110,12 +118,15 @@ function tampil() {
 function atur() {
   const m = $('meja').getBoundingClientRect();
   const lebar = m.width - 24, tinggi = m.height - 24;
-  dua = innerWidth >= 900 && m.height >= 480 && innerWidth > innerHeight;
+  // saat diperbesar, buku selalu satu halaman dan bisa digulir (ke bawah dan ke samping)
+  dua = skala === 1 && innerWidth >= 900 && m.height >= 480 && innerWidth > innerHeight;
   // HP mendatar: halaman pas lebar layar dan digulir ke bawah, supaya tulisannya tidak terlalu kecil
-  const gulir = !dua && innerWidth > innerHeight && tinggi / rasio < lebar * 0.6;
+  const gulir = skala > 1 || (!dua && innerWidth > innerHeight && tinggi / rasio < lebar * 0.6);
   document.body.classList.toggle('gulir', gulir);
-  pw = Math.floor(gulir ? Math.min(lebar, 760) : Math.min(dua ? lebar / 2 : lebar, tinggi / rasio));
+  const dasar = gulir ? Math.min(lebar, 760) : Math.min(dua ? lebar / 2 : lebar, tinggi / rasio);
+  pw = Math.floor(dasar * skala);
   ph = Math.floor(pw * rasio);
+  buku.style.touchAction = skala > 1 ? 'auto' : '';
   buku.classList.toggle('satu', !dua);
   buku.style.setProperty('--pw', pw + 'px');
   buku.style.setProperty('--ph', ph + 'px');
@@ -191,6 +202,26 @@ function lompat(n) {
   hal = Math.max(1, Math.min(N, n)); tampil();
 }
 
+// ---------- perbesar / perkecil halaman ----------
+function labelSkala() {
+  const t = Math.round(skala * 100) + '%';
+  $('besar').title = skala < 2 ? 'Perbesar tulisan (sekarang ' + t + ')' : 'Sudah ukuran terbesar (' + t + ')';
+  $('kecil').title = skala > 1 ? 'Perkecil tulisan (sekarang ' + t + ')' : 'Sudah ukuran terkecil (100%)';
+  $('besar').disabled = skala >= 2; $('kecil').disabled = skala <= 1;
+}
+function ubahSkala(langkah) {
+  if (gerak) return;
+  const i = Math.max(0, Math.min(SKALA_LEVEL.length - 1, SKALA_LEVEL.indexOf(skala) + langkah));
+  if (SKALA_LEVEL[i] === skala) return;
+  skala = SKALA_LEVEL[i];
+  try { localStorage.setItem(SKALA_SIMPAN, String(skala)); } catch (e) { /* tidak apa */ }
+  atur(); tampil(); labelSkala();
+  $('meja').scrollTop = 0; $('meja').scrollLeft = 0;
+}
+$('besar').onclick = () => ubahSkala(1);
+$('kecil').onclick = () => ubahSkala(-1);
+labelSkala();
+
 // ---------- geser dengan jari atau mouse ----------
 let tekan = null;
 const diperbesar = () => window.visualViewport && visualViewport.scale > 1.05;
@@ -202,6 +233,7 @@ buku.addEventListener('pointermove', (e) => {
   if (!tekan || e.pointerId !== tekan.id) return;
   const dx = e.clientX - tekan.x, dy = e.clientY - tekan.y;
   if (!tekan.mulai) {
+    if (skala > 1) return;      // saat diperbesar, geser untuk menggulir, bukan membalik halaman
     if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return;
     if (!mulai(dx < 0 ? 1 : -1)) { tekan = null; return; }
     tekan.mulai = true; buku.classList.add('tarik');
