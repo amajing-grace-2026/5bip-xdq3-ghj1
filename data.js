@@ -52,9 +52,7 @@
     { id: 'cerita', nama: 'Studio Cerita', desk: 'Dari ide jadi prompt video, komik & halaman cerita.', ikon: 'ikon/studio-cerita.png', url: BASE + 'eqnl-dj8s-saqg/', kata: 'komik prompt flow vids cerita' },
     { id: 'sheet', nama: 'Amajing Sheet', desk: 'Spreadsheet seperti Excel: rumus, grafik, filter, buka & simpan .xlsx.', ikon: 'ikon/sheet.png', url: BASE + 'k9rv-x8jl-e3qg/', kata: 'excel xlsx csv tabel rumus spreadsheet grafik chart' }
   ];
-  // Kartu Natal hanya ada di situs utama. SITUS = alamat situs itu (diakhiri /); kosong = tidak ditampilkan di sini.
-  var SITUS = '', NATAL = BASE === '/' ? '/natal/' : SITUS ? SITUS + 'natal/' : '';
-  if (NATAL) window.APPS.unshift({ id: 'natal', nama: 'Kartu Natal', desk: 'Buat ucapan Natal sendiri jadi gambar, GIF, atau video dengan musik.', ikon: 'ikon/natal.png', url: NATAL, kata: 'natal christmas ucapan kartu selamat tahun baru gif jpeg mp4 video' });
+  window.APPS.unshift({ id: 'natal', nama: 'Kartu Natal & Tahun Baru', desk: 'Buat kartu ucapan sendiri jadi gambar, GIF, atau video dengan musik. Bisa pakai foto keluarga.', ikon: 'ikon/natal.png', url: BASE === '/' ? '/natal/' : BASE + '3g25-lhr2-a9b7/', kata: 'natal christmas ucapan kartu selamat tahun baru new year kembang api foto gif jpeg mp4 video' });
   // Tes gratis (tab Tes). Tiap tes punya halamannya sendiri, hasilnya disimpan di browser.
   window.TES = [
     { id: 'critical-thinking', nama: 'Tes Critical Thinking', desk: '18 tantangan interaktif. Dapat angka critical thinking-mu dari 0 sampai 100, pembahasan tiap soal, dan cara menaikkannya.', ikon: 'ikon/tes-critical-thinking.png', url: BASE + '0el3-l3z7-ietr/', kata: 'tes critical thinking berpikir kritis logika nalar argumen bias asumsi data' },
