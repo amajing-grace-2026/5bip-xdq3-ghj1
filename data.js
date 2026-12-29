@@ -95,7 +95,8 @@
     { id: 'confirmation-bias', nama: 'Confirmation Bias', desk: 'Orang cenderung mencari dan menafsirkan data yang mendukung keyakinannya sendiri.', ikon: 'ikon/materi.svg', url: baca('pdf/confirmation-bias.pdf', 'Confirmation Bias'), kata: 'bias konfirmasi keyakinan data strategi riset nickerson' },
     { id: 'dunning-kruger', nama: 'Efek Dunning-Kruger', desk: 'Orang dengan kemampuan rendah sering melebih-lebihkan kemampuan mereka sendiri.', ikon: 'ikon/materi.svg', url: baca('pdf/dunning-kruger.pdf', 'Efek Dunning-Kruger'), kata: 'kemampuan penilaian diri rekrutmen kruger dunning' },
     { id: 'bystander-effect', nama: 'Bystander Effect', desk: 'Semakin banyak orang yang menyaksikan, semakin kecil kemungkinan ada yang bertindak.', ikon: 'ikon/materi.svg', url: baca('pdf/bystander-effect.pdf', 'Bystander Effect'), kata: 'tanggung jawab tim keluhan darurat difusi darley latane' },
-    { id: 'low-ball', nama: 'Teknik Low-Ball', desk: 'Komitmen yang sudah dibuat orang tetap bertahan, meski syarat di baliknya berubah.', ikon: 'ikon/materi.svg', url: baca('pdf/low-ball.pdf', 'Teknik Low-Ball'), kata: 'komitmen harga biaya tambahan cialdini konsisten' }
+    { id: 'low-ball', nama: 'Teknik Low-Ball', desk: 'Komitmen yang sudah dibuat orang tetap bertahan, meski syarat di baliknya berubah.', ikon: 'ikon/materi.svg', url: baca('pdf/low-ball.pdf', 'Teknik Low-Ball'), kata: 'komitmen harga biaya tambahan cialdini konsisten' },
+    { id: 'jingle', nama: 'Jingle dan Pengenalan Merek', desk: 'Apakah jingle membantu orang mengingat merek, dan seberapa kuat buktinya.', ikon: 'ikon/materi.svg', url: baca('pdf/jingle-brand-awareness.pdf', 'Jingle dan Pengenalan Merek'), kata: 'jingle musik iklan merek ingatan pengenalan gorn audio' }
   ];
   // Barang yang bisa dibeli dengan koin (hanya tampilan portal)
   window.TOKO = [
