@@ -44,6 +44,12 @@ section{margin-bottom:44px}
 .btn.kecil{padding:8px 16px;min-height:40px;font-size:14.5px}
 .btn:not(.dua):not(:disabled) .koin{background:var(--di-aksen);box-shadow:none}
 
+/* banner bergerak: video menutupi gambar diam begitu mulai diputar */
+.gerak{position:absolute;inset:0;opacity:0;pointer-events:none}
+.gerak.jalan{opacity:1}
+.gerak video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.ajak{position:absolute;inset:auto 0 0 0;padding:44px 16px 12px;background:linear-gradient(transparent,rgba(9,12,24,.82));color:#fff;font-size:24px;line-height:1.1;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none}
+
 /* panggung utama */
 .panggung{position:relative;border-radius:22px;overflow:hidden;background:var(--card)}
 .panggung picture{display:block}.panggung img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
@@ -68,7 +74,7 @@ section{margin-bottom:44px}
 .game{text-decoration:none;display:block}
 .game .gbr{position:relative;border-radius:var(--r);overflow:hidden;background:var(--card)}
 .game img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .35s}
-.game:hover img{transform:scale(1.04)}
+.game:hover img,.game:hover .gerak video{transform:scale(1.04)}
 .game.nanti img{filter:grayscale(.8) brightness(.6)}
 .game h3{font-size:18px;margin:11px 0 3px}
 .game p{color:var(--muted);font-size:15px;line-height:1.4}
@@ -107,7 +113,8 @@ progress::-moz-progress-bar{background:var(--aksen)}
 .kembali{display:inline-block;color:var(--muted);text-decoration:none;margin-bottom:12px;padding:6px 0}
 .kembali:hover{color:var(--text)}
 .detail{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px 36px;align-items:start}
-.detail .sampul{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:22px}
+.detail .sampul{position:relative;border-radius:22px;overflow:hidden}
+.detail .sampul img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .detail h1{font-size:clamp(28px,4vw,40px);font-weight:800}
 .detail .ringkas{color:var(--muted);margin:10px 0 20px;font-size:17px}
 .detail .btn{width:100%;font-size:17px}
@@ -147,7 +154,8 @@ dialog::backdrop{background:rgba(6,9,18,.75)}
 dialog h2{font-size:21px;margin-bottom:8px}
 dialog ol{padding-left:20px;color:var(--muted);margin:0}
 dialog .btn{width:100%;margin-top:18px}
-dialog img{border-radius:12px;margin-bottom:14px;height:auto}
+dialog .iklan{position:relative;border-radius:12px;overflow:hidden;margin-bottom:14px}
+dialog img{display:block;width:100%;height:auto}
 .kabar{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);font-weight:600;border-radius:99px;padding:11px 20px;z-index:20;width:max-content;max-width:calc(100% - 32px);text-align:center}
 
 @media (max-width:720px){

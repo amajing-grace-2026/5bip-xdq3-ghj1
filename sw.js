@@ -1,6 +1,6 @@
 // Service worker Amajing Portal — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis, dan samakan angka ?v= di index.html.
-const CACHE = 'amajing-portal-v25';
+const CACHE = 'amajing-portal-v26';
 const CORE = ['./', './index.html', './style.css', './sdk.js', './data.js', './app.js', './baca.html', './baca.css', './baca.js', './manifest.webmanifest', './brand/logo-kecil-gelap.svg',
   './brand/ikon-192.png', './brand/favicon-32.png'];
 
@@ -17,7 +17,8 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
+  const u = new URL(req.url);
+  if (req.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.mp4')) return; // video langsung dari jaringan: Safari perlu jawaban per potongan (Range)
   e.respondWith(
     (req.mode === 'navigate' ? fetch(req) : fetch(req.url, { cache: 'no-cache' })).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }

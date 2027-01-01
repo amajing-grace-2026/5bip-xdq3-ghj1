@@ -46,10 +46,33 @@
       }).join('') + '</ul></div></section>';
   }
 
+  // ---------- banner bergerak ----------
+  // Setiap game punya sampul/<nama>.jpg + .mp4 (16:9) dan -lebar.jpg + -lebar.mp4 (21:9), dibuat dengan portal-banner/.
+  // Video diputar hanya saat bannernya terlihat; gambar diam tetap tampil untuk hemat data dan kurangi gerakan.
+  var diam = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData), mata;
+  function video(g, lebar) { return '<i class="gerak" data-gerak="' + g.sampul.replace('.jpg', '.mp4') + '"' + (lebar ? ' data-lebar="' + g.sampul.replace('.jpg', '-lebar.mp4') + '"' : '') + '></i>'; }
+  function gerakkan() {
+    if (diam || !window.IntersectionObserver) return;
+    if (!mata) mata = new IntersectionObserver(function (l) {
+      l.forEach(function (e) {
+        var k = e.target, v = k.firstChild;
+        if (!k.isConnected) { mata.unobserve(k); return; }
+        if (!e.isIntersecting) { if (v) v.pause(); return; }
+        if (!v) {
+          v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+          v.onplaying = function () { k.className = 'gerak jalan'; };
+          v.src = innerWidth > 720 && k.getAttribute('data-lebar') || k.getAttribute('data-gerak'); k.appendChild(v);
+        }
+        var p = v.play(); if (p && p.catch) p.catch(function () { });
+      });
+    }, { threshold: 0.5 });
+    semua('[data-gerak]', function (k) { mata.observe(k); });
+  }
+
   // ---------- halaman ----------
   function kartu(g) {
     var cap = !g.url ? 'Segera hadir' : g.label || (g.baru ? 'Baru' : '');
-    return '<a class="game' + (g.url ? '' : ' nanti') + '" href="#/game/' + g.id + '"><div class="gbr"><img src="' + g.sampul + '" alt="" loading="lazy" width="960" height="540">' +
+    return '<a class="game' + (g.url ? '' : ' nanti') + '" href="#/game/' + g.id + '"><div class="gbr"><img src="' + g.sampul + '" alt="" loading="lazy" width="960" height="540">' + video(g) + '<b class="ajak">' + esc(g.ajak) + '</b>' +
       (cap ? '<span class="cap">' + cap + '</span>' : '') + '</div><h3>' + esc(g.nama) + '</h3><p>' + esc(g.desk) + '</p></a>';
   }
   // Tes atau aplikasi tanpa url tampil redup dengan "Segera hadir" (tidak bisa diklik)
@@ -63,7 +86,7 @@
     // game yang sudah tampil besar di atas tidak diulang di urutan pertama
     if (kat === 'Semua' && !cari) l = l.filter(function (g) { return g.url && g.id !== utama; }).concat(l.filter(function (g) { return g.id === utama; }), l.filter(function (g) { return !g.url; }));
     var ap = cari ? APPS.filter(cocok) : [];
-    $('rak').innerHTML = l.map(kartu).join('');
+    $('rak').innerHTML = l.map(kartu).join(''); gerakkan();
     $('rakKosong').innerHTML = l.length || ap.length ? '' : '<p class="kosong">Belum ada yang cocok. Coba kata lain atau pilih kategori Semua.</p>';
     $('rakApl').innerHTML = ap.length ? '<h2 style="font-size:18px;margin:26px 0 8px">Aplikasi yang cocok</h2><div class="apl">' + ap.map(apl).join('') + '</div>' : '';
   }
@@ -77,8 +100,8 @@
       var lanjut = terakhir(d)[0], siap = GAMES.filter(function (g) { return g.url && !g.label; });
       var g = lanjut || siap[Math.floor(Date.now() / 864e5) % siap.length], s = d.skor[g.id];
       utama = g.id;
-      return '<section><div class="panggung"><picture>' + (g.sampulHp ? '<source media="(max-width:720px)" srcset="' + g.sampulHp + '">' : '') + '<img src="' + (g.sampulLebar || g.sampul) + '" alt="" width="960" height="540"></picture><div class="teks"><div><small>' + (lanjut ? 'Lanjut bermain' : 'Pilihan hari ini') + '</small><h1>' + esc(g.nama) + '</h1><p>' +
-        (lanjut ? (s ? 'Rekormu: ' + esc(s.teks) : 'Sudah main ' + lama(d.main[g.id].detik)) : esc(g.desk)) + '</p></div><a class="btn" href="' + g.url + '">' + (lanjut ? 'Lanjutkan' : 'Main sekarang') + '</a></div></div></section>' +
+      return '<section><div class="panggung"><picture><source media="(max-width:720px)" srcset="' + g.sampul + '"><img src="' + g.sampul.replace('.jpg', '-lebar.jpg') + '" alt="" width="1280" height="548"></picture>' + video(g, 1) + '<div class="teks"><div><small>' + (lanjut ? 'Lanjut bermain' : 'Pilihan hari ini') + '</small><h1>' + esc(g.nama) + '</h1><p>' +
+        (lanjut ? (s ? 'Rekormu: ' + esc(s.teks) : 'Sudah main ' + lama(d.main[g.id].detik)) : esc(g.ajak)) + '</p></div><a class="btn" href="' + g.url + '">' + (lanjut ? 'Lanjutkan' : 'Main sekarang') + '</a></div></div></section>' +
         '<section><div class="judul"><h2>Semua game</h2><span>' + GAMES.filter(function (x) { return x.url; }).length + ' bisa dimainkan</span></div><div class="saring"><input class="cari" id="q" type="search" placeholder="Cari game atau aplikasi" aria-label="Cari game atau aplikasi" autocomplete="off" value="' + esc(cari) + '"><div class="kat" role="group" aria-label="Kategori">' +
         ['Semua'].concat(KATEGORI).map(function (k) { return '<button type="button" data-a="kat" data-v="' + k + '" aria-pressed="' + (k === kat) + '">' + k + '</button>'; }).join('') +
         '</div></div><div class="rak" id="rak"></div><div id="rakKosong"></div><div id="rakApl"></div></section>' + bagianHarian(d) +
@@ -88,7 +111,7 @@
       var g = gameId(id); if (!g) return HAL.hilang();
       var m = d.main[id], s = d.skor[id];
       var lain = GAMES.filter(function (x) { return x.id !== id && x.url; }).sort(function (a, b) { return mirip(b, g) - mirip(a, g); }).slice(0, 3);
-      return '<a class="kembali" href="#/">← Semua game</a><section class="detail"><img class="sampul" src="' + g.sampul + '" alt="Tampilan game ' + esc(g.nama) + '" width="960" height="540">' +
+      return '<a class="kembali" href="#/">← Semua game</a><section class="detail"><div class="sampul"><img src="' + g.sampul + '" alt="Tampilan game ' + esc(g.nama) + '" width="960" height="540">' + video(g) + '</div>' +
         '<div><h1>' + esc(g.nama) + '</h1><p class="ringkas">' + esc(g.desk) + '</p>' +
         (g.url ? '<a class="btn" href="' + g.url + '">' + (m ? 'Lanjutkan' : 'Main sekarang') + '</a>' : '<button class="btn" disabled>Segera hadir</button>') +
         '<dl class="fakta">' + (s ? '<dt>Rekormu</dt><dd><b>' + esc(s.teks) + '</b></dd>' : '') + (m ? '<dt>Waktu main</dt><dd>' + lama(m.detik) + '</dd>' : '') +
@@ -130,6 +153,7 @@
     if (!Object.prototype.hasOwnProperty.call(HAL, nama)) nama = 'hilang';
     var g = nama === 'game' && gameId(r[1]);
     $('isi').innerHTML = HAL[nama](d, r[1]);
+    gerakkan();
     if (nama === 'beranda') { rak(); $('q').addEventListener('input', function () { cari = this.value.trim().toLowerCase(); rak(); }); }
     document.title = (g ? g.nama + ' · ' : nama === 'aplikasi' ? 'Aplikasi · ' : nama === 'tes' ? 'Tes · ' : nama === 'perpustakaan' ? 'Perpustakaan · ' : nama === 'koin' ? 'Koin · ' : '') + 'Amajing Portal';
     var m = nama === 'beranda' || nama === 'game' ? 'game' : nama;
@@ -169,7 +193,7 @@
       return;
     }
     var l = GAMES.filter(function (g) { return g.url; }), g = l[Math.floor(Math.random() * l.length)], sisa = R.promoDetik, dlg = $('dlg'), id;
-    dlg.innerHTML = '<img src="' + g.sampul + '" alt="" width="960" height="540"><h2>' + esc(g.nama) + '</h2><p class="ket">' + esc(g.isi) + '</p><button class="btn dua" type="button" id="pTutup"></button>';
+    dlg.innerHTML = '<div class="iklan"><img src="' + g.sampul + '" alt="" width="960" height="540">' + video(g) + '<b class="ajak">' + esc(g.ajak) + '</b></div><h2>' + esc(g.nama) + '</h2><p class="ket">' + esc(g.isi) + '</p><button class="btn dua" type="button" id="pTutup"></button>';
     function tombol() {
       $('pTutup').textContent = sisa > 0 ? 'Tutup tanpa koin (' + sisa + ' detik lagi)' : 'Ambil ' + R.promoKoin + ' koin';
       $('pTutup').className = 'btn' + (sisa > 0 ? ' dua' : '');
@@ -178,7 +202,7 @@
     id = setInterval(function () { if (document.hidden) return; sisa--; tombol(); if (sisa <= 0) clearInterval(id); }, 1000);
     $('pTutup').onclick = function () { dlg.close(); if (sisa <= 0) hadiah(); };
     dlg.onclose = function () { clearInterval(id); };
-    dlg.showModal();
+    dlg.showModal(); gerakkan();
   }
 
   document.addEventListener('click', function (e) {
