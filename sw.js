@@ -1,6 +1,6 @@
 // Service worker Amajing Portal — jaringan dulu, cache cadangan saat offline.
 // Naikkan CACHE setiap rilis, dan samakan angka ?v= di index.html.
-const CACHE = 'amajing-portal-v30';
+const CACHE = 'amajing-portal-v31';
 const CORE = ['./', './index.html', './style.css', './sdk.js', './data.js', './app.js', './hitung.js', './baca.html', './baca.css', './baca.js', './manifest.webmanifest', './brand/logo-kecil-gelap.svg',
   './brand/ikon-192.png', './brand/favicon-32.png'];
 
@@ -20,7 +20,9 @@ self.addEventListener('fetch', e => {
   const u = new URL(req.url);
   if (req.method !== 'GET' || u.origin !== location.origin || u.pathname.endsWith('.mp4')) return; // video langsung dari jaringan: Safari perlu jawaban per potongan (Range)
   e.respondWith(
-    (req.mode === 'navigate' ? fetch(req) : fetch(req.url, { cache: 'no-cache' })).then(res => {
+    // no-cache juga untuk halaman utama: GitHub menyuruh browser menyimpannya 10 menit, jadi dulu halaman lama bisa bercampur dengan file baru
+    fetch(req.url, { cache: 'no-cache' }).then(res => {
+      if (res.redirected && req.mode === 'navigate') return Response.redirect(res.url);
       if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;
     }).catch(() => caches.match(req, { ignoreSearch: true, cacheName: CACHE })
