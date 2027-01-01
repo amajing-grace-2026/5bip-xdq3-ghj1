@@ -3,12 +3,12 @@
 // Video bernama sama (.mp4) menutupi gambar saat bannernya terlihat. Hemat data / kurangi gerakan: gambar diam saja.
 (function () {
   'use strict';
-  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+  if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && (navigator.connection.saveData || /2g|3g/.test(navigator.connection.effectiveType || '')))) return;
   var mata = new IntersectionObserver(function (l) {
     l.forEach(function (e) {
       var img = e.target, v = img._video;
       if (!img.isConnected) { mata.unobserve(img); return; }
-      if (!e.isIntersecting) { if (v) v.pause(); return; }
+      if (!e.isIntersecting) { if (v) { v.onplaying = null; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); img._video = null; } return; } // lepas dari memori
       if (!v) {
         var wadah = img.closest('.iklan-gambar') || img.closest('a') || img.parentNode;
         v = img._video = document.createElement('video');
@@ -23,6 +23,7 @@
     });
   }, { threshold: 0.55 });
   function cari() { Array.prototype.forEach.call(document.querySelectorAll('img[data-gerak]'), function (i) { if (!i._dipantau) { i._dipantau = 1; mata.observe(i); } }); }
-  cari();
-  new MutationObserver(cari).observe(document.documentElement, { childList: true, subtree: true });
+  // tunggu halaman selesai dulu supaya banner tidak memperlambat loading
+  if (document.readyState === 'complete') cari(); else addEventListener('load', function () { setTimeout(cari, 300); });
+  new MutationObserver(function () { if (document.readyState === 'complete') cari(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();

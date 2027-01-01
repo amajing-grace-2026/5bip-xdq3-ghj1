@@ -48,24 +48,43 @@
 
   // ---------- banner bergerak ----------
   // Setiap game punya sampul/<nama>.jpg + .mp4 (16:9) dan -lebar.jpg + -lebar.mp4 (21:9), dibuat dengan portal-banner/.
-  // Video diputar hanya saat bannernya terlihat; gambar diam tetap tampil untuk hemat data dan kurangi gerakan.
-  var diam = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData), mata;
+  // Hemat untuk HP RAM 4 GB: video baru dimuat setelah gambar selesai, hanya yang paling dekat tengah layar yang jalan
+  // (HP / perangkat kecil 1, laptop 3), dan yang tidak jalan dilepas dari memori. Internet lambat atau hemat data: gambar saja.
+  var net = navigator.connection || {}, mata, tampak = [], siap = false;
+  var diam = matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g|3g/.test(net.effectiveType || '');
+  function maks() { return innerWidth <= 720 || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 2 ? 1 : 3; }
   function video(g, lebar) { return '<i class="gerak" data-gerak="' + g.sampul.replace('.jpg', '.mp4') + '"' + (lebar ? ' data-lebar="' + g.sampul.replace('.jpg', '-lebar.mp4') + '"' : '') + '></i>'; }
+  function lepas(k) { var v = k.firstChild; if (!v) return; v.onplaying = null; v.pause(); v.removeAttribute('src'); v.load(); k.textContent = ''; k.className = 'gerak'; }
+  function nyala(k) {
+    var v = k.firstChild, p;
+    if (!v) {
+      v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+      v.onplaying = function () { k.className = 'gerak jalan'; };
+      v.src = innerWidth > 720 && k.getAttribute('data-lebar') || k.getAttribute('data-gerak'); k.appendChild(v);
+    }
+    if (v.paused) { p = v.play(); if (p && p.catch) p.catch(function () { }); }
+  }
+  function pilih() {
+    if (!siap) return;
+    tampak = tampak.filter(function (k) { return k.isConnected; });
+    var dlg = document.querySelector('dialog[open]'), tengah = innerHeight / 2;
+    var urut = tampak.filter(function (k) { return !dlg || dlg.contains(k); }).map(function (k) { var r = k.getBoundingClientRect(); return { k: k, j: Math.abs(r.top + r.height / 2 - tengah) }; }).sort(function (a, b) { return a.j - b.j; });
+    var jalan = urut.slice(0, maks()).map(function (x) { return x.k; });
+    semua('[data-gerak]', function (k) { if (jalan.indexOf(k) < 0) lepas(k); });
+    jalan.forEach(nyala);
+  }
+  var jeda; function nanti() { clearTimeout(jeda); jeda = setTimeout(pilih, 180); }
   function gerakkan() {
     if (diam || !window.IntersectionObserver) return;
-    if (!mata) mata = new IntersectionObserver(function (l) {
-      l.forEach(function (e) {
-        var k = e.target, v = k.firstChild;
-        if (!k.isConnected) { mata.unobserve(k); return; }
-        if (!e.isIntersecting) { if (v) v.pause(); return; }
-        if (!v) {
-          v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
-          v.onplaying = function () { k.className = 'gerak jalan'; };
-          v.src = innerWidth > 720 && k.getAttribute('data-lebar') || k.getAttribute('data-gerak'); k.appendChild(v);
-        }
-        var p = v.play(); if (p && p.catch) p.catch(function () { });
-      });
-    }, { threshold: 0.5 });
+    if (!mata) {
+      mata = new IntersectionObserver(function (l) {
+        l.forEach(function (e) { var i = tampak.indexOf(e.target); if (e.isIntersecting && i < 0) tampak.push(e.target); else if (!e.isIntersecting && i >= 0) tampak.splice(i, 1); });
+        nanti();
+      }, { threshold: 0.5 });
+      addEventListener('scroll', nanti, { passive: true });
+      var mulai = function () { setTimeout(function () { siap = true; pilih(); }, 300); };
+      if (document.readyState === 'complete') mulai(); else addEventListener('load', mulai);
+    }
     semua('[data-gerak]', function (k) { mata.observe(k); });
   }
 
