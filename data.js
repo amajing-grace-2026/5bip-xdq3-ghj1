@@ -15,7 +15,7 @@
       isi: 'Terima tamu, penuhi permintaannya, lalu naikkan level kamar, buka kafe, kolam, dan spa, dan percantik gedungnya. Setiap sore datang Jam Emas: tip berlipat dan lentera melayang untuk ditangkap. Lobinya berganti hiasan mengikuti hari besar, dari Tahun Baru dan Imlek sampai Natal.',
       cara: ['Ketuk tamu di meja resepsionis, lalu pilih kamar yang cocok.', 'Ketuk gelembung di kamar untuk melayani dan membersihkan.', 'Pakai uangnya untuk menaikkan level kamar, menambah lantai, dan mendekor.'],
       layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'hotel condotel kamar dekor bangun resepsionis tamu kolam' },
-    { id: 'neonrush', nama: 'Neon Rush', sampul: 'sampul/neon.jpg', ajak: 'Nitro penuh. Berani?', url: BASE + 'Gamebalap/', kategori: ['Balapan', 'Aksi'],
+    { id: 'neonrush', nama: 'Neon Rush', sampul: 'sampul/neon.jpg', ajak: 'Nitro penuh. Berani?', url: BASE + 'Gamebalap/?map=malang', kategori: ['Balapan', 'Aksi'],
       desk: 'Balap mobil 3D penuh nitro di jalanan kota Malang.',
       isi: 'Pilih mobil pertamamu, keliling kota Malang, lalu masuk ke titik balapan. Menang memberi uang dan REP untuk membeli mobil baru, menaikkan mesin, dan mengecat bodi sesuai seleramu.',
       cara: ['Main sebagai Tamu atau buat akun di layar masuk.', 'Laptop: WASD atau panah untuk menyetir, Spasi rem tangan, Shift nitro. HP: tombol di layar.', 'Datangi penanda di peta untuk mulai balapan.'],
