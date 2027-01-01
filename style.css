@@ -58,6 +58,8 @@ section{margin-bottom:44px}
 .panggung h1{font-size:clamp(28px,4.6vw,46px);font-weight:800;margin:2px 0 6px}
 .panggung p{color:#dfe4f4;max-width:52ch}
 .panggung .btn{flex:none}
+.pendek{display:block;color:inherit;text-decoration:none}.pendek img{aspect-ratio:10/3;object-position:50% 25%}.pendek .gerak video{object-position:50% 25%}
+.pendek h2{font-size:clamp(25px,3.8vw,38px);font-weight:800;line-height:1.1;margin:2px 0 4px}
 
 /* cari dan kategori */
 .saring{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
@@ -167,6 +169,7 @@ dialog img{display:block;width:100%;height:auto}
   .panggung img{aspect-ratio:1/1}
   .panggung .teks{display:block;padding:80px 18px 18px}
   .panggung .btn{margin-top:14px;width:100%}
+  .panggung.pendek img{aspect-ratio:4/3}.pendek .teks{display:flex;gap:10px;padding:56px 14px 14px}.pendek small{display:none}.pendek h2{font-size:21px}.pendek p{font-size:14.5px}.pendek .btn{width:auto;margin:0;padding-inline:16px}
   .harian{grid-template-columns:minmax(0,1fr);padding:20px 18px}
   .detail{grid-template-columns:minmax(0,1fr)}
   .kat{margin:0 -18px;padding:0 18px;max-width:none;width:calc(100% + 36px)}

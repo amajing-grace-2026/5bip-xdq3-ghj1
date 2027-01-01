@@ -5,6 +5,11 @@
   var BASE = location.hostname.indexOf('github.io') > -1 || location.port === '8810' ? '../' : 'https://amajing-grace-2026.github.io/';
   window.KATEGORI = ['Balapan', 'Usaha', 'Simulasi', 'Aksi'];
   window.GAMES = [
+    { id: 'goldensky', nama: 'Sky Golden Condotel', sampul: 'sampul/hotel.jpg', ajak: '1 kamar jadi hotel!', url: BASE + 'GoldenSkyCondotel/', kategori: ['Usaha', 'Simulasi'], baru: true,
+      desk: 'Bangun hotel 3D dari satu kamar sampai setinggi langit.',
+      isi: 'Terima tamu, penuhi permintaannya, lalu naikkan level kamar, buka kafe, kolam, dan spa, dan percantik gedungnya. Setiap sore datang Jam Emas: tip berlipat dan lentera melayang untuk ditangkap. Lobinya berganti hiasan mengikuti hari besar, dari Tahun Baru dan Imlek sampai Natal.',
+      cara: ['Ketuk tamu di meja resepsionis, lalu pilih kamar yang cocok.', 'Ketuk gelembung di kamar untuk melayani dan membersihkan.', 'Pakai uangnya untuk menaikkan level kamar, menambah lantai, dan mendekor.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'hotel condotel kamar dekor bangun resepsionis tamu kolam' },
     { id: 'neonrush', nama: 'Neon Rush', sampul: 'sampul/neon.jpg', ajak: 'Nitro penuh. Berani?', url: BASE + 'Gamebalap/', kategori: ['Balapan', 'Aksi'],
       desk: 'Balap mobil 3D penuh nitro di jalanan kota Malang.',
       isi: 'Pilih mobil pertamamu, keliling kota Malang, lalu masuk ke titik balapan. Menang memberi uang dan REP untuk membeli mobil baru, menaikkan mesin, dan mengecat bodi sesuai seleramu.',

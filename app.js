@@ -80,6 +80,11 @@
     var isi = '<img src="' + a.ikon + '" alt="" loading="lazy"><div><b>' + esc(a.nama) + '</b><span>' + esc(a.desk) + (a.url ? '' : '<small>Segera hadir</small>') + '</span></div>';
     return a.url ? '<a href="' + a.url + '"' + (a.url.indexOf('baca.html') === 0 ? '' : ' target="_blank" rel="noopener"') + '>' + isi + '</a>' : '<div class="nanti">' + isi + '</div>';
   }
+  // Banner satu game di halaman lain (dipakai di tab Tes). Seluruh banner bisa diketuk.
+  function bannerGame(g, atas) {
+    return '<section><a class="panggung pendek" href="' + g.url + '"><picture><source media="(max-width:720px)" srcset="' + g.sampul + '"><img src="' + g.sampul.replace('.jpg', '-lebar.jpg') + '" alt="" width="1280" height="548"></picture>' + video(g, 1) +
+      '<div class="teks"><div><small>' + esc(atas) + '</small><h2>' + esc(g.ajak) + '</h2><p>' + esc(g.nama) + '</p></div><span class="btn">Main sekarang</span></div></a></section>';
+  }
   function cocok(x) { return !cari || (x.nama + ' ' + x.desk + ' ' + (x.kata || '') + ' ' + (x.kategori || []).join(' ')).toLowerCase().indexOf(cari) > -1; }
   function rak() {
     var l = GAMES.filter(function (g) { return (kat === 'Semua' || g.kategori.indexOf(kat) > -1) && cocok(g); });
@@ -123,7 +128,8 @@
       return '<section><h1 class="hal">Aplikasi</h1><p class="ket" style="margin:8px 0 18px">Alat gratis dari Amajing Labs untuk kerja dan harian.</p><div class="apl">' + APPS.map(apl).join('') + '</div></section>';
     },
     tes: function () {
-      return '<section><h1 class="hal">Tes</h1><p class="ket" style="margin:8px 0 18px">Tes singkat gratis dari Amajing Labs. Hasilnya langsung terlihat dan bisa dibagikan.</p><div class="apl">' + TES.map(apl).join('') + '</div></section>';
+      var g = gameId('goldensky');
+      return bannerGame(g, 'Istirahat dulu? Coba game ini') + '<section><h1 class="hal">Tes</h1><p class="ket" style="margin:8px 0 18px">Tes singkat gratis dari Amajing Labs. Hasilnya langsung terlihat dan bisa dibagikan.</p><div class="apl">' + TES.map(apl).join('') + '</div></section>';
     },
     perpustakaan: function () {
       return '<section><h1 class="hal">Perpustakaan</h1><p class="ket" style="margin:8px 0 18px">Belajar terus. Materi gratis dari Amajing Labs, buka PDF-nya langsung di browser.</p><div class="apl">' + PUSTAKA.map(apl).join('') + '</div></section>';
