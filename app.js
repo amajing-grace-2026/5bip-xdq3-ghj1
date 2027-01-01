@@ -54,6 +54,8 @@
   var diam = matchMedia('(prefers-reduced-motion: reduce)').matches || net.saveData || /2g|3g/.test(net.effectiveType || '');
   function maks() { return innerWidth <= 720 || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 2 ? 1 : 3; }
   function video(g, lebar) { return '<i class="gerak" data-gerak="' + g.sampul.replace('.jpg', '.mp4') + '"' + (lebar ? ' data-lebar="' + g.sampul.replace('.jpg', '-lebar.mp4') + '"' : '') + '></i>'; }
+  // fokus = bagian gambar (dari kiri, persen) yang harus tetap terlihat saat banner dipotong jadi kotak di HP; tepi atasnya juga tidak dipotong
+  function fokus(g) { return g.fokus ? ' style="--fokus:' + g.fokus + '%;--atas:0%"' : ''; }
   function lepas(k) { var v = k.firstChild; if (!v) return; v.onplaying = null; v.pause(); v.removeAttribute('src'); v.load(); k.textContent = ''; k.className = 'gerak'; }
   function nyala(k) {
     var v = k.firstChild, p;
@@ -101,7 +103,7 @@
   }
   // Banner satu game di halaman lain (dipakai di tab Tes). Seluruh banner bisa diketuk.
   function bannerGame(g, atas) {
-    return '<section><a class="panggung pendek" href="' + g.url + '"><picture><source media="(max-width:720px)" srcset="' + g.sampul + '"><img src="' + g.sampul.replace('.jpg', '-lebar.jpg') + '" alt="" width="1280" height="548"></picture>' + video(g, 1) +
+    return '<section><a class="panggung pendek"' + fokus(g) + ' href="' + g.url + '"><picture><source media="(max-width:720px)" srcset="' + g.sampul + '"><img src="' + g.sampul.replace('.jpg', '-lebar.jpg') + '" alt="" width="1280" height="548"></picture>' + video(g, 1) +
       '<div class="teks"><div><small>' + esc(atas) + '</small><h2>' + esc(g.ajak) + '</h2><p>' + esc(g.nama) + '</p></div><span class="btn">Main sekarang</span></div></a></section>';
   }
   function cocok(x) { return !cari || (x.nama + ' ' + x.desk + ' ' + (x.kata || '') + ' ' + (x.kategori || []).join(' ')).toLowerCase().indexOf(cari) > -1; }
@@ -124,7 +126,7 @@
       var lanjut = terakhir(d)[0], siap = GAMES.filter(function (g) { return g.url && !g.label; });
       var g = lanjut || siap[Math.floor(Date.now() / 864e5) % siap.length], s = d.skor[g.id];
       utama = g.id;
-      return '<section><div class="panggung"><picture><source media="(max-width:720px)" srcset="' + g.sampul + '"><img src="' + g.sampul.replace('.jpg', '-lebar.jpg') + '" alt="" width="1280" height="548"></picture>' + video(g, 1) + '<div class="teks"><div><small>' + (lanjut ? 'Lanjut bermain' : 'Pilihan hari ini') + '</small><h1>' + esc(g.nama) + '</h1><p>' +
+      return '<section><div class="panggung"' + fokus(g) + '><picture><source media="(max-width:720px)" srcset="' + g.sampul + '"><img src="' + g.sampul.replace('.jpg', '-lebar.jpg') + '" alt="" width="1280" height="548"></picture>' + video(g, 1) + '<div class="teks"><div><small>' + (lanjut ? 'Lanjut bermain' : 'Pilihan hari ini') + '</small><h1>' + esc(g.nama) + '</h1><p>' +
         (lanjut ? (s ? 'Rekormu: ' + esc(s.teks) : 'Sudah main ' + lama(d.main[g.id].detik)) : esc(g.ajak)) + '</p></div><a class="btn" href="' + g.url + '">' + (lanjut ? 'Lanjutkan' : 'Main sekarang') + '</a></div></div></section>' +
         '<section><div class="judul"><h2>Semua game</h2><span>' + GAMES.filter(function (x) { return x.url; }).length + ' bisa dimainkan</span></div><div class="saring"><input class="cari" id="q" type="search" placeholder="Cari game atau aplikasi" aria-label="Cari game atau aplikasi" autocomplete="off" value="' + esc(cari) + '"><div class="kat" role="group" aria-label="Kategori">' +
         ['Semua'].concat(KATEGORI).map(function (k) { return '<button type="button" data-a="kat" data-v="' + k + '" aria-pressed="' + (k === kat) + '">' + k + '</button>'; }).join('') +
@@ -147,8 +149,7 @@
       return '<section><h1 class="hal">Aplikasi</h1><p class="ket" style="margin:8px 0 18px">Alat gratis dari Amajing Labs untuk kerja dan harian.</p><div class="apl">' + APPS.map(apl).join('') + '</div></section>';
     },
     tes: function () {
-      var g = gameId('goldensky');
-      return bannerGame(g, 'Istirahat dulu? Coba game ini') + '<section><h1 class="hal">Tes</h1><p class="ket" style="margin:8px 0 18px">Tes singkat gratis dari Amajing Labs. Hasilnya langsung terlihat dan bisa dibagikan.</p><div class="apl">' + TES.map(apl).join('') + '</div></section>';
+      return bannerGame(gameId('sentracom'), 'Istirahat dulu? Coba game ini') + '<section><h1 class="hal">Tes</h1><p class="ket" style="margin:8px 0 18px">Tes singkat gratis dari Amajing Labs. Hasilnya langsung terlihat dan bisa dibagikan.</p><div class="apl">' + TES.map(apl).join('') + '</div></section>' + bannerGame(gameId('goldensky'), 'Mau yang lebih santai?');
     },
     perpustakaan: function () {
       return '<section><h1 class="hal">Perpustakaan</h1><p class="ket" style="margin:8px 0 18px">Belajar terus. Materi gratis dari Amajing Labs, buka PDF-nya langsung di browser.</p><div class="apl">' + PUSTAKA.map(apl).join('') + '</div></section>';

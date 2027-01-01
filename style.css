@@ -44,6 +44,13 @@ section{margin-bottom:44px}
 .btn.kecil{padding:8px 16px;min-height:40px;font-size:14.5px}
 .btn:not(.dua):not(:disabled) .koin{background:var(--di-aksen);box-shadow:none}
 
+/* penghitung pengunjung */
+.ramai{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;margin:0 auto;padding-top:14px;color:var(--muted);font-size:14.5px;line-height:1.4;font-variant-numeric:tabular-nums}
+.ramai[hidden]{display:none}
+.ramai b{color:var(--text);font-weight:700}
+.ramai i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--muted);margin-right:7px}
+.ramai.siap i{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.2)}
+
 /* banner bergerak: video menutupi gambar diam begitu mulai diputar */
 .gerak{position:absolute;inset:0;opacity:0;pointer-events:none}
 .gerak.jalan{opacity:1}
@@ -53,12 +60,13 @@ section{margin-bottom:44px}
 /* panggung utama */
 .panggung{position:relative;border-radius:22px;overflow:hidden;background:var(--card)}
 .panggung picture{display:block}.panggung img{width:100%;height:auto;aspect-ratio:21/9;object-fit:cover}
+.panggung img,.panggung video{object-position:var(--fokus,50%) 50%}
 .panggung .teks{position:absolute;inset:auto 0 0 0;padding:70px 28px 24px;background:linear-gradient(transparent,rgba(9,12,24,.9) 62%);display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
 .panggung small{font-size:15px;opacity:.85}
 .panggung h1{font-size:clamp(28px,4.6vw,46px);font-weight:800;margin:2px 0 6px}
 .panggung p{color:#dfe4f4;max-width:52ch}
 .panggung .btn{flex:none}
-.pendek{display:block;color:inherit;text-decoration:none}.pendek img{aspect-ratio:10/3;object-position:50% 25%}.pendek .gerak video{object-position:50% 25%}
+.pendek{display:block;color:inherit;text-decoration:none}.pendek img{aspect-ratio:10/3;object-position:var(--fokus,50%) var(--atas,25%)}.pendek .gerak video{object-position:var(--fokus,50%) var(--atas,25%)}
 .pendek h2{font-size:clamp(25px,3.8vw,38px);font-weight:800;line-height:1.1;margin:2px 0 4px}
 
 /* cari dan kategori */
@@ -161,6 +169,7 @@ dialog img{display:block;width:100%;height:auto}
 .kabar{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--text);color:var(--bg);font-weight:600;border-radius:99px;padding:11px 20px;z-index:20;width:max-content;max-width:calc(100% - 32px);text-align:center}
 
 @media (max-width:720px){
+  .ramai{display:grid;grid-template-columns:auto 1fr;gap:3px 22px}
   .atas .w{height:54px}
   nav.menu{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--bg2);border-top:1px solid var(--line);padding:8px 14px calc(8px + env(safe-area-inset-bottom));gap:6px}
   nav.menu a{flex:1;text-align:center;padding:10px 6px}

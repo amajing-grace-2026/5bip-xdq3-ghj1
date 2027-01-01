@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="brand/favicon-32.png">
 <link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 <header class="atas"><div class="w">
@@ -25,6 +25,8 @@
   <a class="dompet" href="#/koin" aria-label="Koin dan avatar"><span><i class="koin"></i><span id="saldo">0</span></span><span class="avatar" id="avatar"></span></a>
 </div></header>
 
+<p class="ramai w" id="ramai" hidden><span class="on"><i></i><b data-h="online">…</b> online</span><span><b data-h="kunjungan">…</b> kunjungan hari ini</span><span><b data-h="unik">…</b> unik hari ini</span><span><b data-h="total">…</b> total pengunjung</span></p>
+
 <main class="w" id="isi" tabindex="-1" style="outline:0"><noscript>Portal ini butuh JavaScript.</noscript></main>
 
 <footer><div class="w">
@@ -37,8 +39,9 @@
 <dialog id="dlg"></dialog>
 <div class="kabar" id="kabar" role="status" hidden></div>
 
-<script src="sdk.js?v=29"></script>
-<script src="data.js?v=29"></script>
-<script src="app.js?v=29"></script>
+<script src="sdk.js?v=30"></script>
+<script src="data.js?v=30"></script>
+<script src="app.js?v=30"></script>
+<script src="hitung.js?v=30" defer></script>
 </body>
 </html>

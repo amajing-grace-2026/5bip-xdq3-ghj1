@@ -48,6 +48,11 @@
       var s = json('amj-warung-kopi-naik-kelas-v1'), p = s && s.p, n = p && p.total ? +p.total.pendapatan || 0 : 0;
       cb(n > 0 ? { n: n, teks: 'Omzet Rp ' + angka(n) + ' sampai hari ke-' + (p.hari - 1) } : null);
     },
+    sentracom: function (cb) {
+      var l = json('sentracom-v2-top'), n = 0;
+      if (Array.isArray(l)) l.forEach(function (b) { n = Math.max(n, b && +b.nilai || 0); });
+      cb(n > 0 ? { n: n, teks: 'Skor ' + angka(n) } : null);
+    },
     ojek: function (cb) { var s = json('amj-ojek-hujan-v1'), n = s ? +s.skorTinggi || 0 : 0; cb(n > 0 ? { n: n, teks: 'Rp ' + angka(n) + ' dalam satu shift' } : null); },
     ngebut: function (cb) {
       var n = 0; try { for (var i = 0; i < localStorage.length; i++) if (localStorage.key(i).indexOf('ngebut-best-') === 0) n++; } catch (e) { /* abaikan */ }
@@ -102,13 +107,16 @@
     setTimeout(function () { el.style.opacity = 0; }, 2600); setTimeout(function () { el.remove(); }, 3100);
   }
 
-  var ID = window.AMJ_GAME || null;
+  var ID = window.AMJ_GAME || null, ASAL = document.currentScript ? document.currentScript.src.replace(/[^\/]*$/, '') : '';
   window.amajing = {
     ATURAN: ATURAN, KUNCI: KUNCI, baca: baca, ubah: ubah, beri: beri, hari: hari, kemarin: kemarin, cekRekor: cekRekor, PEMBACA: PEMBACA,
     skor: function (n, teks) { return skor(ID, n, teks); },
     koin: function () { return baca().koin; }
   };
   if (!ID) return;
+
+  // orang yang sedang main ikut terhitung online di portal
+  if (ASAL) { var ht = document.createElement('script'); ht.src = ASAL + 'hitung.js'; ht.async = true; document.head.appendChild(ht); }
 
   // ---------- pencatat waktu main ----------
   var aksi = Date.now(), DETAK = 10;

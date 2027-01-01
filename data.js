@@ -5,6 +5,11 @@
   var BASE = location.hostname.indexOf('github.io') > -1 || location.port === '8810' ? '../' : 'https://amajing-grace-2026.github.io/';
   window.KATEGORI = ['Balapan', 'Usaha', 'Simulasi', 'Aksi'];
   window.GAMES = [
+    { id: 'sentracom', nama: 'Sentracom', sampul: 'sampul/sentracom.jpg', fokus: 87, ajak: 'Kuat angkat berapa?', url: BASE + '5d4i-5ngk-yf9r/', kategori: ['Usaha', 'Aksi'], baru: true,
+      desk: 'Lari bawa tumpukan laptop dan ramaikan toko komputer Sentracom Jajag.',
+      isi: 'Kamu adalah Arif Budiman yang baru membuka toko komputer pertamanya di Jajag. Angkat barang dari gudang, tata di rak, lalu layani pembeli di kasir. Pakai uangnya untuk membuka rak baru, mempekerjakan karyawan, dan membuka sayap kanan toko. Satu hari di toko cuma 1 menit, dan skormu masuk Top Score yang bisa dilihat semua pemain.',
+      cara: ['Dekati tumpukan kardus untuk mengambil barang, lalu bawa ke raknya. Barang tertata sendiri.', 'Berdiri di belakang kasir saat pembeli mau bayar.', 'Uang cukup? Berdiri di petak hijau untuk membuka fitur baru.', 'HP: geser jari untuk berjalan. Laptop: WASD atau panah, Spasi untuk lari cepat.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'toko komputer laptop sentracom jajag banyuwangi angkat kasir asus bisnis' },
     { id: 'goldensky', nama: 'Sky Golden Condotel', sampul: 'sampul/hotel.jpg', ajak: '1 kamar jadi hotel!', url: BASE + 'GoldenSkyCondotel/', kategori: ['Usaha', 'Simulasi'], baru: true,
       desk: 'Bangun hotel 3D dari satu kamar sampai setinggi langit.',
       isi: 'Terima tamu, penuhi permintaannya, lalu naikkan level kamar, buka kafe, kolam, dan spa, dan percantik gedungnya. Setiap sore datang Jam Emas: tip berlipat dan lentera melayang untuk ditangkap. Lobinya berganti hiasan mengikuti hari besar, dari Tahun Baru dan Imlek sampai Natal.',
