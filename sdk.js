@@ -117,7 +117,7 @@
   if (!ID) return;
 
   // orang yang sedang main ikut terhitung online di portal
-  if (ASAL) { var ht = document.createElement('script'); ht.src = ASAL + 'hitung.js'; ht.async = true; document.head.appendChild(ht); }
+  if (ASAL) { var ht = document.createElement('script'); ht.src = ASAL + 'hitung.js'; ht.async = true; document.head.appendChild(ht); var jm = document.createElement('script'); jm.src = ASAL + 'jumlah.js'; jm.async = true; document.head.appendChild(jm); }
 
   // ---------- pencatat waktu main ----------
   var aksi = Date.now(), DETAK = 10;
