@@ -5,6 +5,11 @@
   var BASE = location.hostname.indexOf('github.io') > -1 || location.port === '8810' ? '../' : 'https://amajing-grace-2026.github.io/';
   window.KATEGORI = ['Balapan', 'Usaha', 'Simulasi', 'Aksi'];
   window.GAMES = [
+    { id: 'perangtinta', nama: 'Perang Tinta', sampul: 'sampul/tinta.jpg', fokus: 72, ajak: 'Rebut lantainya!', url: BASE + 'dnin-ymla-ekq2/', kategori: ['Aksi'], baru: true,
+      desk: 'Warnai kertas raksasa dan rebut wilayah lawan, sendiri atau bareng teman.',
+      isi: 'Enam botol tinta berebut satu lembar kertas. Lantai yang kamu lewati jadi warnamu, dan warna terluas saat waktu habis yang menang. Satu ronde cuma 90 detik. Main sendiri melawan komputer, atau buat ruang dan ajak sampai 3 teman lewat WhatsApp.',
+      cara: ['Bergerak saja, lantai yang kamu lewati langsung jadi warnamu.', 'Dekati lawan untuk menembak otomatis. Tinta menipis? Datangi papan ISI ULANG.', 'Saat tombol BOM penuh, tekan untuk mewarnai lantai di sekitarmu sekaligus.', 'HP: geser jari di layar. Laptop: WASD atau panah, Spasi untuk BOM. Tekan Main Bareng untuk mengajak teman.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'tinta cat warna ink printer isi ulang wilayah tembak online bareng teman multiplayer' },
     { id: 'sentracom', nama: 'Sentracom', sampul: 'sampul/sentracom.jpg', fokus: 87, ajak: 'Kuat angkat berapa?', url: BASE + '5d4i-5ngk-yf9r/', kategori: ['Usaha', 'Aksi'], baru: true,
       desk: 'Lari bawa tumpukan laptop dan ramaikan toko komputer Sentracom Jajag.',
       isi: 'Kamu adalah Arif Budiman yang baru membuka toko komputer pertamanya di Jajag. Angkat barang dari gudang, tata di rak, lalu layani pembeli di kasir. Pakai uangnya untuk membuka rak baru, mempekerjakan karyawan, dan membuka sayap kanan toko. Satu hari di toko cuma 1 menit, dan skormu masuk Top Score yang bisa dilihat semua pemain.',
