@@ -53,6 +53,7 @@
       if (Array.isArray(l)) l.forEach(function (b) { n = Math.max(n, b && +b.nilai || 0); });
       cb(n > 0 ? { n: n, teks: 'Skor ' + angka(n) } : null);
     },
+    gabungtinta: function (cb) { var s = json('gabungtinta.v1'), n = s ? +s.rekor || 0 : 0; cb(n > 0 ? { n: n, teks: 'Skor ' + angka(n) } : null); },
     perangtinta: function (cb) { var s = json('perangtinta.v1'), n = s ? +s.rekor || 0 : 0; cb(n > 0 ? { n: n, teks: 'Wilayah terluas ' + n.toFixed(1).replace('.', ',') + '%' } : null); },
     ojek: function (cb) { var s = json('amj-ojek-hujan-v1'), n = s ? +s.skorTinggi || 0 : 0; cb(n > 0 ? { n: n, teks: 'Rp ' + angka(n) + ' dalam satu shift' } : null); },
     ngebut: function (cb) {

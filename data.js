@@ -3,8 +3,13 @@
 // id game harus sama dengan window.AMJ_GAME di index.html game itu.
 (function () {
   var BASE = location.hostname.indexOf('github.io') > -1 || location.port === '8810' ? '../' : 'https://amajing-grace-2026.github.io/';
-  window.KATEGORI = ['Balapan', 'Usaha', 'Simulasi', 'Aksi'];
+  window.KATEGORI = ['Balapan', 'Usaha', 'Simulasi', 'Aksi', 'Puzzle'];
   window.GAMES = [
+    { id: 'gabungtinta', nama: 'Gabung Tinta', sampul: 'sampul/gabung.jpg', fokus: 30, ajak: 'Sampai Drum Emas?', url: BASE + 'zmw3-ahde-xan6/', kategori: ['Puzzle'], baru: true,
+      desk: 'Jatuhkan tinta, gabungkan yang sama, dan jangan sampai tangkinya penuh.',
+      isi: 'Dua tetes yang sama bergabung jadi lebih besar: tetes, botol, jeriken, galon, sampai Drum Emas. Layani pesanan pelanggan supaya tangki tetap lega, dan buat gabungan beruntun untuk skor besar. Main sendiri, ikut Tantangan Harian, atau ajak sampai 3 teman lewat WhatsApp.',
+      cara: ['Geser untuk mengarahkan, lepas untuk menjatuhkan tinta. Di laptop cukup klik.', 'Dua benda yang sama bergabung begitu bersentuhan.', 'Kalau kartu pesanan berubah hijau, ketuk KIRIM: tangki lebih lega dan kamu dapat koin.', 'Jangan biarkan isi tangki melewati garis MAKS. Kalau terdesak, pakai Kocok, Lap, atau Pelangi.'],
+      layar: 'Tegak atau mendatar', alat: 'HP dan laptop', ukuran: 'Ringan', kata: 'tinta gabung merge botol drum jeriken printer isi ulang puzzle teka-teki santai suika online bareng teman multiplayer' },
     { id: 'perangtinta', nama: 'Perang Tinta', sampul: 'sampul/tinta.jpg', fokus: 72, ajak: 'Rebut lantainya!', url: BASE + 'dnin-ymla-ekq2/', kategori: ['Aksi'], baru: true,
       desk: 'Warnai kertas raksasa dan rebut wilayah lawan, sendiri atau bareng teman.',
       isi: 'Enam botol tinta berebut satu lembar kertas. Lantai yang kamu lewati jadi warnamu, dan warna terluas saat waktu habis yang menang. Satu ronde cuma 90 detik. Main sendiri melawan komputer, atau buat ruang dan ajak sampai 3 teman lewat WhatsApp.',
